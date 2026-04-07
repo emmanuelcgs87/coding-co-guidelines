@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design System Guidelines — Coding & Co</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+    :root {
+      /* ── Coding & Co brand palette ── */
+      --blue:        #3355DD;
+      --blue-dark:   #1E3DB5;
+      --blue-light:  #5B79F0;
+      --blue-faint:  #EEF1FC;
+
+      /* ── Neutrals ── */
+      --bg:          #F0F1F4;
+      --surface:     #FFFFFF;
+      --surface2:    #F7F8FA;
+      --border:      #DDE0EA;
+      --border-dark: #C4C8D8;
+
+      /* ── Text ── */
+      --text:        #252640;
+      --text-dim:    #4A4D6B;
+      --text-muted:  #8890B0;
+
+      /* ── Semantic ── */
+      --green:  #22C55E;
+      --red:    #EF4444;
+      --amber:  #F59E0B;
+
+      /* ── Typography ── */
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { font-size: 16px; } /* base para cálculo REM */
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.9375rem; /* 15px */
+      line-height: 1.65;
+    }
+
+    /* ─────────────────────────────────────────
+       LAYOUT
+    ───────────────────────────────────────── */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    nav {
+      width: 15rem; /* 240px */
+      min-width: 15rem;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 2rem 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .nav-logo {
+      padding: 0 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Coding & Co logo reproduced in CSS/text */
+    .logo-mark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .logo-sub {
+      font-family: var(--font-mono);
+      font-size: 0.625rem; /* 10px */
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem; /* 9px */
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 1rem 1.5rem 0.5rem;
+    }
+
+    nav a {
+      display: block;
+      padding: 0.4375rem 1.5rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.8125rem; /* 13px */
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+      border-left-color: var(--blue);
+      background: var(--blue-faint);
+    }
+
+    nav a.active {
+      color: var(--blue);
+      border-left-color: var(--blue);
+      background: var(--blue-faint);
+      font-weight: 600;
+    }
+
+    /* ── Main ── */
+    main {
+      flex: 1;
+      max-width: 56.25rem; /* 900px */
+      padding: 3.75rem 4rem;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      margin-bottom: 4.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative network lines (SVG inline bg) */
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -2rem;
+      top: -2rem;
+      width: 20rem;
+      height: 20rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg stroke='%233355DD' stroke-width='1' fill='none' opacity='0.08'%3E%3Cline x1='200' y1='0' x2='350' y2='200'/%3E%3Cline x1='350' y1='200' x2='400' y2='80'/%3E%3Cline x1='200' y1='0' x2='400' y2='150'/%3E%3Cline x1='350' y1='200' x2='300' y2='400'/%3E%3Ccircle cx='200' cy='0' r='5' fill='%233355DD'/%3E%3Ccircle cx='350' cy='200' r='4' fill='%233355DD'/%3E%3Ccircle cx='400' cy='80' r='3' fill='%233355DD'/%3E%3Ccircle cx='300' cy='400' r='4' fill='%233355DD'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .hero .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem; /* 11px */
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 3.5rem; /* 56px */
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+      display: inline-block;
+    }
+
+    .hero .subtitle {
+      font-size: 1.0625rem;
+      color: var(--text-dim);
+      max-width: 35rem;
+      line-height: 1.65;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.75rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 0.3125rem 0.75rem;
+      border-radius: 6.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+    }
+
+    .meta-chip .dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION HEADERS
+    ───────────────────────────────────────── */
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--blue);
+      background: var(--blue-faint);
+      border: 1px solid rgba(51,85,221,0.2);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.875rem; /* 30px */
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin-bottom: 0.875rem;
+      margin-top: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    p { color: var(--text-dim); margin-bottom: 0.75rem; }
+
+    /* ─────────────────────────────────────────
+       BREAKPOINTS GRID
+    ───────────────────────────────────────── */
+    .bp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .bp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.625rem;
+      padding: 1.25rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 0.1875rem;
+    }
+
+    .bp-card.bp-1920::before { background: var(--blue); }
+    .bp-card.bp-1440::before { background: var(--blue-light); }
+    .bp-card.bp-768::before  { background: var(--amber); }
+    .bp-card.bp-386::before  { background: var(--red); }
+
+    .bp-rem {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 0.125rem;
+    }
+
+    .bp-1920 .bp-rem { color: var(--blue); }
+    .bp-1440 .bp-rem { color: var(--blue-light); }
+    .bp-768  .bp-rem { color: var(--amber); }
+    .bp-386  .bp-rem { color: var(--red); }
+
+    .bp-px-ref {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .bp-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .bp-specs {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .bp-bar {
+      margin-top: 0.875rem;
+      height: 0.25rem;
+      background: var(--border);
+      border-radius: 0.125rem;
+      overflow: hidden;
+    }
+
+    .bp-bar-fill { height: 100%; border-radius: 0.125rem; }
+    .bp-1920 .bp-bar-fill { width: 100%; background: var(--blue); }
+    .bp-1440 .bp-bar-fill { width: 75%; background: var(--blue-light); }
+    .bp-768  .bp-bar-fill { width: 40%; background: var(--amber); }
+    .bp-386  .bp-bar-fill { width: 20%; background: var(--red); }
+
+    /* ─────────────────────────────────────────
+       CODE BLOCK
+    ───────────────────────────────────────── */
+    .code-block {
+      background: var(--text);
+      border: 1px solid var(--border-dark);
+      border-radius: 0.625rem;
+      overflow: hidden;
+      margin: 1.25rem 0;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.625rem 1rem;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .code-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.08em;
+    }
+
+    .code-dots { display: flex; gap: 0.375rem; }
+    .code-dots span { width: 0.625rem; height: 0.625rem; border-radius: 50%; }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    pre {
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      overflow-x: auto;
+    }
+
+    pre .key   { color: #7CAAF7; }
+    pre .val   { color: #7EE787; }
+    pre .comm  { color: rgba(255,255,255,0.28); font-style: italic; }
+    pre .str   { color: #FFA657; }
+    pre .prop  { color: #E8BF6A; }
+    pre .fn    { color: #D2A8FF; }
+
+    /* ─────────────────────────────────────────
+       AUTOFIT / AUTOFILL — highlight box
+    ───────────────────────────────────────── */
+    .feature-box {
+      background: var(--blue-faint);
+      border: 1px solid rgba(51,85,221,0.2);
+      border-left: 4px solid var(--blue);
+      border-radius: 0.625rem;
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0;
+    }
+
+    .feature-box h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      margin-bottom: 0.625rem;
+    }
+
+    .feature-box p {
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+
+    .feature-box p:last-child { margin-bottom: 0; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .compare-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .compare-label {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.5rem 0.875rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.08em;
+    }
+
+    .compare-label.autofill { background: rgba(51,85,221,0.06); color: var(--blue); }
+    .compare-label.autofit  { background: rgba(34,197,94,0.06); color: #16A34A; }
+
+    .compare-block p {
+      padding: 0.75rem 0.875rem;
+      font-size: 0.8125rem;
+      margin: 0;
+    }
+
+    /* Visual demo de autofit vs autofill */
+    .grid-demo {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .grid-demo-label {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.625rem;
+    }
+
+    .demo-autofill {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
+      gap: 0.375rem;
+    }
+
+    .demo-autofit {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+      gap: 0.375rem;
+    }
+
+    .demo-cell {
+      background: var(--blue);
+      border-radius: 0.25rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: white;
+    }
+
+    .demo-cell.ghost {
+      background: var(--blue-faint);
+      border: 1px dashed rgba(51,85,221,0.3);
+      color: rgba(51,85,221,0.4);
+    }
+
+    /* ─────────────────────────────────────────
+       CHECKLIST
+    ───────────────────────────────────────── */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.125rem;
+      margin: 1.25rem 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .check-item:hover { border-color: var(--blue); }
+
+    .check-icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.25rem;
+      border: 1.5px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.0625rem;
+      color: var(--blue);
+      font-size: 0.6875rem;
+    }
+
+    .check-icon.optional { border-color: var(--text-muted); color: var(--text-muted); }
+
+    .check-text { flex: 1; }
+    .check-text strong { color: var(--text); font-weight: 600; font-size: 0.875rem; display: block; }
+    .check-text span { color: var(--text-muted); font-size: 0.8125rem; }
+
+    .check-badge {
+      font-family: var(--font-mono);
+      font-size: 0.5625rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: 6.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 0.1875rem;
+    }
+
+    .badge-req  { background: rgba(51,85,221,0.1); color: var(--blue); }
+    .badge-opt  { background: rgba(100,100,120,0.1); color: var(--text-muted); }
+    .badge-crit { background: rgba(239,68,68,0.1); color: var(--red); }
+
+    /* ─────────────────────────────────────────
+       TABLE
+    ───────────────────────────────────────── */
+    .rule-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+
+    .rule-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.625rem 0.875rem;
+      border-bottom: 2px solid var(--border-dark);
+      background: var(--surface2);
+    }
+
+    .rule-table td {
+      padding: 0.75rem 0.875rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+      vertical-align: top;
+      background: var(--surface);
+    }
+
+    .rule-table tr:last-child td { border-bottom: none; }
+    .rule-table td:first-child { color: var(--text); font-weight: 600; }
+    .rule-table td code {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      background: var(--blue-faint);
+      border: 1px solid rgba(51,85,221,0.15);
+      padding: 0.0625rem 0.375rem;
+      border-radius: 0.25rem;
+      color: var(--blue);
+    }
+
+    /* ─────────────────────────────────────────
+       DO / DON'T
+    ───────────────────────────────────────── */
+    .do-dont {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1.25rem 0;
+    }
+
+    .do-card, .dont-card {
+      background: var(--surface);
+      border-radius: 0.625rem;
+      overflow: hidden;
+    }
+
+    .do-card   { border: 1px solid rgba(34,197,94,0.25); }
+    .dont-card { border: 1px solid rgba(239,68,68,0.25); }
+
+    .do-header, .dont-header {
+      padding: 0.625rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .do-header   { background: rgba(34,197,94,0.07); color: #16A34A; }
+    .dont-header { background: rgba(239,68,68,0.07); color: var(--red); }
+
+    .do-card ul, .dont-card ul { list-style: none; padding: 0.875rem 1rem; }
+
+    .do-card li, .dont-card li {
+      padding: 0.3125rem 0;
+      font-size: 0.8125rem;
+      color: var(--text-dim);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .do-card li::before   { content: '✓'; color: #16A34A; font-weight: 700; }
+    .dont-card li::before { content: '✗'; color: var(--red); font-weight: 700; }
+
+    /* ─────────────────────────────────────────
+       CALLOUT
+    ───────────────────────────────────────── */
+    .callout {
+      display: flex;
+      gap: 0.875rem;
+      background: var(--blue-faint);
+      border: 1px solid rgba(51,85,221,0.2);
+      border-radius: 0.625rem;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .callout-icon { font-size: 1.125rem; flex-shrink: 0; margin-top: 0.0625rem; }
+    .callout p { color: var(--text-dim); margin: 0; font-size: 0.875rem; }
+    .callout strong { color: var(--blue); }
+
+    .callout.warn {
+      background: rgba(245,158,11,0.06);
+      border-color: rgba(245,158,11,0.25);
+    }
+    .callout.warn strong { color: #B45309; }
+
+    .callout.danger {
+      background: rgba(239,68,68,0.05);
+      border-color: rgba(239,68,68,0.2);
+    }
+    .callout.danger strong { color: var(--red); }
+
+    /* ─────────────────────────────────────────
+       STEPS
+    ───────────────────────────────────────── */
+    .steps { display: flex; flex-direction: column; gap: 0.125rem; margin: 1.25rem 0; }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-faint);
+      border: 1px solid rgba(51,85,221,0.2);
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 0.375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content strong { color: var(--text); display: block; font-weight: 600; margin-bottom: 0.1875rem; font-size: 0.875rem; }
+    .step-content p { color: var(--text-muted); font-size: 0.8125rem; margin: 0; }
+
+    /* ─────────────────────────────────────────
+       REM CONVERTER TABLE
+    ───────────────────────────────────────── */
+    .rem-table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .rem-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .rem-chip .rem-val {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--blue);
+      display: block;
+    }
+
+    .rem-chip .rem-px {
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 0.125rem;
+    }
+
+    .rem-chip .rem-use {
+      font-size: 0.6875rem;
+      color: var(--text-dim);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    /* ─────────────────────────────────────────
+       DIVIDER
+    ───────────────────────────────────────── */
+    .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+    /* ─────────────────────────────────────────
+       SCROLLBAR
+    ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 0.375rem; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 0.1875rem; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-mark">CODING<br>&amp;CO</div>
+      <div class="logo-sub">Design Guidelines</div>
+    </div>
+
+    <div class="nav-section-label">Fundamentos</div>
+    <a href="#intro">Introducción</a>
+    <a href="#rem">Sistema REM</a>
+    <a href="#breakpoints">Breakpoints</a>
+    <a href="#grid">Grid & Espaciado</a>
+
+    <div class="nav-section-label">CSS Grid avanzado</div>
+    <a href="#autofill-autofit">auto-fill & auto-fit</a>
+    <a href="#cuando-usar">¿Cuándo usar cada uno?</a>
+
+    <div class="nav-section-label">Design System</div>
+    <a href="#tokens">Design Tokens</a>
+    <a href="#tipografia">Tipografía</a>
+    <a href="#colores">Colores</a>
+    <a href="#componentes">Componentes</a>
+    <a href="#iconografia">Iconografía</a>
+
+    <div class="nav-section-label">Entregables</div>
+    <a href="#figma">Estructura Figma</a>
+    <a href="#assets">Assets & Export</a>
+    <a href="#handoff">Developer Handoff</a>
+
+    <div class="nav-section-label">Proceso</div>
+    <a href="#flujo">Flujo de trabajo</a>
+    <a href="#naming">Naming conventions</a>
+    <a href="#checklist">Checklist final</a>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- HERO -->
+    <div class="hero" id="intro">
+      <div class="eyebrow">Coding &amp; Company · v1.0 · Abril 2026</div>
+      <h1>Design to<br><span>Frontend</span><br>Guidelines</h1>
+      <p class="subtitle">Manual de buenas prácticas para diseñadores UI de Coding &amp; Co. Define qué entregar, cómo nombrarlo y cómo estructurarlo para que el trabajo de frontend sea rápido, preciso y sin fricción.</p>
+      <div class="hero-meta">
+        <span class="meta-chip"><span class="dot"></span>Uso interno</span>
+        <span class="meta-chip"><span class="dot"></span>Diseño + Frontend</span>
+        <span class="meta-chip"><span class="dot"></span>Digital Products Company</span>
+      </div>
+    </div>
+
+    <!-- ── 01 REM ── -->
+    <section id="rem">
+      <div class="section-header">
+        <div class="section-number">01</div>
+        <h2>Sistema REM</h2>
+      </div>
+
+      <p>En Coding &amp; Co <strong style="color:var(--text)">no usamos píxeles como unidad de diseño</strong>. Usamos <strong style="color:var(--text)">REM</strong> (Root EM). La razón es simple: los píxeles son absolutos y no respetan las preferencias de accesibilidad del usuario. REM escala con el tamaño de fuente raíz del navegador.</p>
+
+      <div class="feature-box">
+        <h4>¿Qué es REM?</h4>
+        <p><strong style="color:var(--blue)">1rem = tamaño de fuente raíz del documento.</strong> El valor por defecto de todos los navegadores es 16px. Entonces <code style="font-family:var(--font-mono);background:rgba(51,85,221,0.1);padding:0 4px;border-radius:3px;color:var(--blue)">1rem = 16px</code> en condiciones estándar.</p>
+        <p>Si el usuario tiene configurado un tamaño de texto más grande en su sistema (común en usuarios mayores o con baja visión), todo el layout escala automáticamente. Un diseño en REM es inherentemente más accesible.</p>
+        <p><strong style="color:var(--blue)">Regla de conversión rápida:</strong> REM = px ÷ 16</p>
+      </div>
+
+      <h3>Tabla de conversión de referencia</h3>
+      <p>Estos son los valores más usados. Internalizarlos hace que el trabajo en Figma y la comunicación con frontend sea directa.</p>
+
+      <div class="rem-table-grid">
+        <div class="rem-chip"><span class="rem-val">0.25rem</span><span class="rem-px">= 4px</span><span class="rem-use">Micro gap</span></div>
+        <div class="rem-chip"><span class="rem-val">0.5rem</span><span class="rem-px">= 8px</span><span class="rem-use">XS gap</span></div>
+        <div class="rem-chip"><span class="rem-val">0.75rem</span><span class="rem-px">= 12px</span><span class="rem-use">SM gap</span></div>
+        <div class="rem-chip"><span class="rem-val">1rem</span><span class="rem-px">= 16px</span><span class="rem-use">Base / MD</span></div>
+        <div class="rem-chip"><span class="rem-val">1.25rem</span><span class="rem-px">= 20px</span><span class="rem-use">LG gap</span></div>
+        <div class="rem-chip"><span class="rem-val">1.5rem</span><span class="rem-px">= 24px</span><span class="rem-use">XL gap</span></div>
+        <div class="rem-chip"><span class="rem-val">2rem</span><span class="rem-px">= 32px</span><span class="rem-use">2XL gap</span></div>
+        <div class="rem-chip"><span class="rem-val">2.5rem</span><span class="rem-px">= 40px</span><span class="rem-use">Margin tablet</span></div>
+        <div class="rem-chip"><span class="rem-val">3rem</span><span class="rem-px">= 48px</span><span class="rem-use">Section gap SM</span></div>
+        <div class="rem-chip"><span class="rem-val">4rem</span><span class="rem-px">= 64px</span><span class="rem-use">Section gap MD</span></div>
+        <div class="rem-chip"><span class="rem-val">5rem</span><span class="rem-px">= 80px</span><span class="rem-use">Margin desktop</span></div>
+        <div class="rem-chip"><span class="rem-val">8rem</span><span class="rem-px">= 128px</span><span class="rem-use">Section gap LG</span></div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">CSS · base setup</div>
+        </div>
+        <pre><span class="comm">/* Raíz: 1rem = 16px (default del navegador, no lo toques) */</span>
+<span class="key">html</span> {
+  <span class="prop">font-size</span>: <span class="val">16px</span>; <span class="comm">/* o simplemente no lo declares */</span>
+}
+
+<span class="comm">/* Nunca uses font-size: 62.5% para hacer 1rem = 10px
+   Rompe las preferencias de accesibilidad del usuario */</span>
+
+<span class="comm">/* ✅ Correcto: todo en REM */</span>
+<span class="key">.card</span> {
+  <span class="prop">padding</span>:        <span class="val">1.5rem</span>;    <span class="comm">/* 24px */</span>
+  <span class="prop">border-radius</span>:  <span class="val">0.5rem</span>;    <span class="comm">/* 8px */</span>
+  <span class="prop">margin-bottom</span>:  <span class="val">2rem</span>;      <span class="comm">/* 32px */</span>
+  <span class="prop">font-size</span>:      <span class="val">1rem</span>;      <span class="comm">/* 16px */</span>
+  <span class="prop">gap</span>:            <span class="val">0.75rem</span>;   <span class="comm">/* 12px */</span>
+}</pre>
+      </div>
+
+      <div class="callout warn">
+        <div class="callout-icon">⚠️</div>
+        <p><strong>Excepción válida para px:</strong> borders (1px, 2px), box-shadow offsets, y valores que no deben escalar con la fuente. En esos casos, px es correcto. Todo lo demás: REM.</p>
+      </div>
+    </section>
+
+    <!-- ── 02 BREAKPOINTS ── -->
+    <section id="breakpoints">
+      <div class="section-header">
+        <div class="section-number">02</div>
+        <h2>Breakpoints</h2>
+      </div>
+
+      <p>Diseñar para cuatro puntos de quiebre definidos. Cada pantalla en Figma debe existir en los 4 breakpoints. <strong style="color:var(--text)">Los valores se expresan en REM</strong>, con la referencia en px entre paréntesis para facilitar la configuración en Figma (que trabaja en px).</p>
+
+      <div class="bp-grid">
+        <div class="bp-card bp-1920">
+          <div class="bp-rem">120rem</div>
+          <div class="bp-px-ref">(1920px)</div>
+          <div class="bp-name">Full HD / Wide</div>
+          <div class="bp-specs">
+            Max-width: 90rem<br>
+            Col: 12 · Gap: 2rem<br>
+            Margin: auto
+          </div>
+          <div class="bp-bar"><div class="bp-bar-fill"></div></div>
+        </div>
+        <div class="bp-card bp-1440">
+          <div class="bp-rem">90rem</div>
+          <div class="bp-px-ref">(1440px)</div>
+          <div class="bp-name">Desktop std</div>
+          <div class="bp-specs">
+            Max-width: 80rem<br>
+            Col: 12 · Gap: 1.5rem<br>
+            Margin: 5rem
+          </div>
+          <div class="bp-bar"><div class="bp-bar-fill"></div></div>
+        </div>
+        <div class="bp-card bp-768">
+          <div class="bp-rem">48rem</div>
+          <div class="bp-px-ref">(768px)</div>
+          <div class="bp-name">Tablet</div>
+          <div class="bp-specs">
+            Max-width: 100%<br>
+            Col: 8 · Gap: 1.25rem<br>
+            Margin: 2.5rem
+          </div>
+          <div class="bp-bar"><div class="bp-bar-fill"></div></div>
+        </div>
+        <div class="bp-card bp-386">
+          <div class="bp-rem">24.125rem</div>
+          <div class="bp-px-ref">(386px)</div>
+          <div class="bp-name">Mobile</div>
+          <div class="bp-specs">
+            Max-width: 100%<br>
+            Col: 4 · Gap: 1rem<br>
+            Margin: 1.25rem
+          </div>
+          <div class="bp-bar"><div class="bp-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">CSS · breakpoints.css — en REM</div>
+        </div>
+        <pre><span class="comm">/* ── Full HD ── */</span>
+<span class="key">@media</span> (min-width: <span class="val">120rem</span>) { <span class="comm">/* ≥ 1920px */</span> }
+
+<span class="comm">/* ── Desktop standard (base) ── */</span>
+<span class="key">@media</span> (max-width: <span class="val">90rem</span>)  { <span class="comm">/* ≤ 1440px */</span> }
+
+<span class="comm">/* ── Tablet ── */</span>
+<span class="key">@media</span> (max-width: <span class="val">48rem</span>)  { <span class="comm">/* ≤ 768px  */</span> }
+
+<span class="comm">/* ── Mobile ── */</span>
+<span class="key">@media</span> (max-width: <span class="val">24.125rem</span>) { <span class="comm">/* ≤ 386px  */</span> }</pre>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">⚡</div>
+        <p><strong>Regla de oro:</strong> Cada pantalla en Figma debe existir en los 4 breakpoints. Si el diseño no cubre un BP, el frontender tiene que inventar — y eso genera inconsistencias y retrabajo.</p>
+      </div>
+    </section>
+
+    <!-- ── 03 GRID ── -->
+    <section id="grid">
+      <div class="section-header">
+        <div class="section-number">03</div>
+        <h2>Grid & Espaciado</h2>
+      </div>
+
+      <p>El sistema de grid en Figma debe configurarse con <strong style="color:var(--text)">Layout Grid</strong> en cada frame. El frontender debe ver columnas, márgenes y gutters de forma inmediata sin adivinar.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr>
+            <th>Breakpoint</th>
+            <th>Columnas</th>
+            <th>Gutter</th>
+            <th>Margin lateral</th>
+            <th>Max-width</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>120rem (1920)</td><td>12</td><td>2rem</td><td>auto (centrado)</td><td>90rem</td></tr>
+          <tr><td>90rem (1440)</td><td>12</td><td>1.5rem</td><td>5rem c/lado</td><td>80rem</td></tr>
+          <tr><td>48rem (768)</td><td>8</td><td>1.25rem</td><td>2.5rem c/lado</td><td>100%</td></tr>
+          <tr><td>24.125rem (386)</td><td>4</td><td>1rem</td><td>1.25rem c/lado</td><td>100%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Escala de espaciado</h3>
+      <p>Todo el espaciado sigue una escala basada en múltiplos de <strong style="color:var(--text)">0.25rem</strong>. Nunca valores arbitrarios como <code style="font-family:var(--font-mono);color:var(--red);font-size:0.75rem">0.8125rem</code> o <code style="font-family:var(--font-mono);color:var(--red);font-size:0.75rem">1.375rem</code>.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">Design Tokens · spacing.css</div>
+        </div>
+        <pre><span class="key">:root</span> {
+  <span class="comm">/* Escala base: múltiplos de 0.25rem */</span>
+  <span class="prop">--space-1</span>:  <span class="val">0.25rem</span>;  <span class="comm">/* 4px  — micro */</span>
+  <span class="prop">--space-2</span>:  <span class="val">0.5rem</span>;   <span class="comm">/* 8px  — xs    */</span>
+  <span class="prop">--space-3</span>:  <span class="val">0.75rem</span>;  <span class="comm">/* 12px         */</span>
+  <span class="prop">--space-4</span>:  <span class="val">1rem</span>;     <span class="comm">/* 16px — sm    */</span>
+  <span class="prop">--space-5</span>:  <span class="val">1.25rem</span>;  <span class="comm">/* 20px         */</span>
+  <span class="prop">--space-6</span>:  <span class="val">1.5rem</span>;   <span class="comm">/* 24px — md    */</span>
+  <span class="prop">--space-8</span>:  <span class="val">2rem</span>;     <span class="comm">/* 32px — lg    */</span>
+  <span class="prop">--space-10</span>: <span class="val">2.5rem</span>;   <span class="comm">/* 40px — xl    */</span>
+  <span class="prop">--space-12</span>: <span class="val">3rem</span>;     <span class="comm">/* 48px         */</span>
+  <span class="prop">--space-16</span>: <span class="val">4rem</span>;     <span class="comm">/* 64px — 2xl   */</span>
+  <span class="prop">--space-20</span>: <span class="val">5rem</span>;     <span class="comm">/* 80px — 3xl   */</span>
+  <span class="prop">--space-24</span>: <span class="val">6rem</span>;     <span class="comm">/* 96px         */</span>
+  <span class="prop">--space-32</span>: <span class="val">8rem</span>;     <span class="comm">/* 128px — section gap */</span>
+}</pre>
+      </div>
+    </section>
+
+    <!-- ── 04 AUTO-FILL / AUTO-FIT ── -->
+    <section id="autofill-autofit">
+      <div class="section-header">
+        <div class="section-number">04</div>
+        <h2>auto-fill & auto-fit en CSS Grid</h2>
+      </div>
+
+      <p>Estas dos palabras clave de CSS Grid permiten crear grids <strong style="color:var(--text)">intrínsecamente responsivos sin media queries</strong>. Son fundamentales en el sistema de diseño de Coding &amp; Co y el diseñador debe entender cómo funcionan para diseñar layouts coherentes con lo que el frontend va a implementar.</p>
+
+      <div class="feature-box">
+        <h4>La sintaxis base</h4>
+        <p>Ambas se usan dentro de <code style="font-family:var(--font-mono);background:rgba(51,85,221,0.1);padding:0 4px;border-radius:3px;color:var(--blue)">repeat()</code> con <code style="font-family:var(--font-mono);background:rgba(51,85,221,0.1);padding:0 4px;border-radius:3px;color:var(--blue)">minmax()</code>:</p>
+        <p><code style="font-family:var(--font-mono);background:rgba(51,85,221,0.1);padding:0 4px;border-radius:3px;color:var(--blue)">grid-template-columns: repeat(auto-fill, minmax(MIN, 1fr))</code></p>
+        <p>El navegador calcula cuántas columnas caben según el espacio disponible. El diseñador define el mínimo; el browser hace el resto.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-block">
+          <div class="compare-label autofill">AUTO-FILL</div>
+          <p>Crea todas las columnas posibles, incluso si están vacías. El espacio se llena de tracks aunque no haya contenido. <strong style="color:var(--text-dim)">Las columnas vacías mantienen su ancho.</strong></p>
+        </div>
+        <div class="compare-block">
+          <div class="compare-label autofit">AUTO-FIT</div>
+          <p>Crea las columnas necesarias y <strong style="color:var(--text-dim)">colapsa las vacías a 0</strong>. Los items existentes se estiran para ocupar el espacio total disponible.</p>
+        </div>
+      </div>
+
+      <h3>Demo visual: auto-fill</h3>
+      <p>Con 3 items en un contenedor ancho, <code style="font-family:var(--font-mono);font-size:0.75rem;color:var(--blue);background:var(--blue-faint);padding:0 4px;border-radius:3px">auto-fill</code> genera columnas fantasma para llenar el espacio:</p>
+
+      <div class="grid-demo">
+        <div class="grid-demo-label">auto-fill · minmax(4rem, 1fr) · 3 items</div>
+        <div class="demo-autofill">
+          <div class="demo-cell">01</div>
+          <div class="demo-cell">02</div>
+          <div class="demo-cell">03</div>
+          <div class="demo-cell ghost">—</div>
+          <div class="demo-cell ghost">—</div>
+          <div class="demo-cell ghost">—</div>
+        </div>
+      </div>
+
+      <h3>Demo visual: auto-fit</h3>
+      <p>Con los mismos 3 items, <code style="font-family:var(--font-mono);font-size:0.75rem;color:#16A34A;background:rgba(34,197,94,0.08);padding:0 4px;border-radius:3px">auto-fit</code> colapsa las columnas vacías y los items se expanden:</p>
+
+      <div class="grid-demo">
+        <div class="grid-demo-label">auto-fit · minmax(4rem, 1fr) · 3 items</div>
+        <div class="demo-autofit">
+          <div class="demo-cell">01</div>
+          <div class="demo-cell">02</div>
+          <div class="demo-cell">03</div>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">CSS · ejemplos de uso</div>
+        </div>
+        <pre><span class="comm">/* auto-fill: número fijo de columnas, items no se estiran */</span>
+<span class="key">.grid-cards</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="val">auto-fill</span>, <span class="fn">minmax</span>(<span class="val">16rem</span>, <span class="val">1fr</span>));
+  <span class="prop">gap</span>: <span class="val">1.5rem</span>;
+}
+
+<span class="comm">/* auto-fit: items se estiran para llenar el espacio */</span>
+<span class="key">.grid-features</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="val">auto-fit</span>, <span class="fn">minmax</span>(<span class="val">16rem</span>, <span class="val">1fr</span>));
+  <span class="prop">gap</span>: <span class="val">1.5rem</span>;
+}
+
+<span class="comm">/* Resultado: responsive sin ninguna media query */</span>
+<span class="comm">/* 1 col en mobile → 2-3 en tablet → 4+ en desktop */</span></pre>
+      </div>
+    </section>
+
+    <!-- ── 05 CUÁNDO USAR ── -->
+    <section id="cuando-usar">
+      <div class="section-header">
+        <div class="section-number">05</div>
+        <h2>¿Cuándo usar cada uno?</h2>
+      </div>
+
+      <p>La elección entre <code style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--blue)">auto-fill</code> y <code style="font-family:var(--font-mono);font-size:0.8125rem;color:#16A34A">auto-fit</code> depende del comportamiento que el diseñador haya pensado para el layout. <strong style="color:var(--text)">Documentarlo en el handoff evita que el frontender decida solo.</strong></p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>Patrón</th><th>Usar</th><th>¿Por qué?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Grilla de cards de producto</td>
+            <td><code>auto-fill</code></td>
+            <td>Siempre habrá muchos items. Se quiere un número fijo de columnas según el ancho.</td>
+          </tr>
+          <tr>
+            <td>Features / beneficios en landing</td>
+            <td><code>auto-fit</code></td>
+            <td>Si hay 3 features, se quiere que se expandan y centren, no que dejen huecos.</td>
+          </tr>
+          <tr>
+            <td>Galería de imágenes / portafolio</td>
+            <td><code>auto-fill</code></td>
+            <td>Las imágenes tienen tamaño definido; no se quiere que se distorsionen.</td>
+          </tr>
+          <tr>
+            <td>Logo bar / partners</td>
+            <td><code>auto-fit</code></td>
+            <td>N logos variables que deben distribuirse uniformemente en el ancho disponible.</td>
+          </tr>
+          <tr>
+            <td>Tags / chips de filtro</td>
+            <td><code>auto-fill</code></td>
+            <td>El tamaño mínimo es clave; no se quiere que los chips se estiren.</td>
+          </tr>
+          <tr>
+            <td>Formulario de campos</td>
+            <td><code>auto-fit</code></td>
+            <td>Los campos deben llenar el ancho del formulario sin importar cuántos sean.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div class="callout-icon">📐</div>
+        <p><strong>Implicación para el diseñador:</strong> Al diseñar una grilla, especificar en el handoff el <strong>ancho mínimo de columna en REM</strong> y si los items deben expandirse o no al final de la fila. Eso es suficiente para que el frontend implemente el comportamiento correcto sin adivinar.</p>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">Handoff note · cómo documentarlo</div>
+        </div>
+        <pre><span class="comm">// En el handoff, el diseñador escribe algo así:</span>
+
+<span class="str">"Sección Features:"</span>
+<span class="comm">→ Grid responsive sin media queries</span>
+<span class="comm">→ Mínimo por columna: 16rem (256px)</span>
+<span class="comm">→ Comportamiento: auto-fit (los 3 cards se expanden al full ancho)</span>
+<span class="comm">→ Gap: 1.5rem</span>
+
+<span class="str">"Grilla de Proyectos:"</span>
+<span class="comm">→ Grid responsive sin media queries</span>
+<span class="comm">→ Mínimo por columna: 20rem (320px)</span>
+<span class="comm">→ Comportamiento: auto-fill (cards mantienen su ancho mínimo)</span>
+<span class="comm">→ Gap: 2rem</span></pre>
+      </div>
+    </section>
+
+    <!-- ── 06 DESIGN TOKENS ── -->
+    <section id="tokens">
+      <div class="section-header">
+        <div class="section-number">06</div>
+        <h2>Design Tokens</h2>
+      </div>
+
+      <p>Los tokens son el contrato entre Figma y el código. Todo valor visual que se repite debe existir como token con nombre semántico. <strong style="color:var(--text)">Mismos nombres en Figma y en CSS.</strong></p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">tokens.json</div>
+        </div>
+        <pre>{
+  <span class="key">"color"</span>: {
+    <span class="key">"brand"</span>: {
+      <span class="key">"primary"</span>:       <span class="str">"#3355DD"</span>,
+      <span class="key">"primary-dark"</span>:  <span class="str">"#1E3DB5"</span>,
+      <span class="key">"primary-light"</span>: <span class="str">"#5B79F0"</span>,
+      <span class="key">"primary-faint"</span>: <span class="str">"#EEF1FC"</span>
+    },
+    <span class="key">"neutral"</span>: {
+      <span class="key">"0"</span>:   <span class="str">"#FFFFFF"</span>,
+      <span class="key">"50"</span>:  <span class="str">"#F7F8FA"</span>,
+      <span class="key">"100"</span>: <span class="str">"#F0F1F4"</span>,
+      <span class="key">"200"</span>: <span class="str">"#DDE0EA"</span>,
+      <span class="key">"900"</span>: <span class="str">"#252640"</span>
+    },
+    <span class="key">"feedback"</span>: {
+      <span class="key">"success"</span>: <span class="str">"#22C55E"</span>,
+      <span class="key">"error"</span>:   <span class="str">"#EF4444"</span>,
+      <span class="key">"warning"</span>: <span class="str">"#F59E0B"</span>
+    }
+  },
+  <span class="key">"radius"</span>: {
+    <span class="key">"sm"</span>:   <span class="str">"0.25rem"</span>,
+    <span class="key">"md"</span>:   <span class="str">"0.5rem"</span>,
+    <span class="key">"lg"</span>:   <span class="str">"1rem"</span>,
+    <span class="key">"full"</span>: <span class="str">"9999px"</span>
+  }
+}</pre>
+      </div>
+
+      <div class="callout danger">
+        <div class="callout-icon">🚫</div>
+        <p><strong>Prohibido:</strong> Usar valores hexadecimales sueltos en Figma. Si el diseñador usa <code style="font-family:var(--font-mono);font-size:0.75rem">#3355DD</code> directamente sin aplicar un Color Style, el frontend no sabe qué representa y no puede mantener consistencia.</p>
+      </div>
+    </section>
+
+    <!-- ── 07 TIPOGRAFÍA ── -->
+    <section id="tipografia">
+      <div class="section-header">
+        <div class="section-number">07</div>
+        <h2>Tipografía</h2>
+      </div>
+
+      <p>La escala tipográfica se define en REM. Cada nivel tiene un nombre semántico que coincide entre Figma (Text Styles) y CSS (variables).</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>Token</th><th>REM</th><th>(px ref)</th><th>Line-height</th><th>Weight</th><th>Uso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>display-xl</code></td><td>4rem</td><td>64px</td><td>1.05</td><td>900</td><td>Hero headlines</td></tr>
+          <tr><td><code>display-lg</code></td><td>3rem</td><td>48px</td><td>1.1</td><td>800</td><td>Section titles</td></tr>
+          <tr><td><code>heading-1</code></td><td>2.25rem</td><td>36px</td><td>1.15</td><td>700</td><td>H1 de página</td></tr>
+          <tr><td><code>heading-2</code></td><td>1.75rem</td><td>28px</td><td>1.2</td><td>600</td><td>H2 de sección</td></tr>
+          <tr><td><code>heading-3</code></td><td>1.375rem</td><td>22px</td><td>1.3</td><td>600</td><td>Subtítulos</td></tr>
+          <tr><td><code>body-lg</code></td><td>1.125rem</td><td>18px</td><td>1.65</td><td>400</td><td>Intro párrafos</td></tr>
+          <tr><td><code>body-md</code></td><td>1rem</td><td>16px</td><td>1.6</td><td>400</td><td>Texto general</td></tr>
+          <tr><td><code>body-sm</code></td><td>0.875rem</td><td>14px</td><td>1.55</td><td>400</td><td>UI labels</td></tr>
+          <tr><td><code>caption</code></td><td>0.75rem</td><td>12px</td><td>1.4</td><td>400</td><td>Metadata</td></tr>
+          <tr><td><code>mono</code></td><td>0.8125rem</td><td>13px</td><td>1.7</td><td>400</td><td>Código, tags</td></tr>
+        </tbody>
+      </table>
+
+      <div class="do-dont">
+        <div class="do-card">
+          <div class="do-header">✓ HACER</div>
+          <ul>
+            <li>Usar Text Styles de Figma para todo</li>
+            <li>Especificar tamaños en REM en el handoff</li>
+            <li>Documentar si la fuente es Google Fonts</li>
+            <li>Indicar pesos exactos que se van a importar</li>
+          </ul>
+        </div>
+        <div class="dont-card">
+          <div class="dont-header">✗ NO HACER</div>
+          <ul>
+            <li>Texto suelto sin Text Style aplicado</li>
+            <li>Mezclar tamaños arbitrarios en REM</li>
+            <li>Dar tamaños en px en el handoff</li>
+            <li>Usar fuentes sin licencia web válida</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 08 COLORES ── -->
+    <section id="colores">
+      <div class="section-header">
+        <div class="section-number">08</div>
+        <h2>Colores</h2>
+      </div>
+
+      <p>La paleta de Coding &amp; Co centra el azul royal como color principal. Todo debe estar como Color Style o Variable en Figma.</p>
+
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Paleta de marca completa</strong><span>Primario, dark, light, faint — con sus estados hover/active</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Neutrales en escala</strong><span>0, 50, 100, 200, 300, 500, 700, 900</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Colores semánticos</strong><span>Success, Error, Warning, Info — con variante de fondo (faint)</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Superficies y borders</strong><span>bg, surface, surface2, border, border-dark</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Contraste WCAG AA verificado</strong><span>Mínimo 4.5:1 para texto normal, 3:1 para texto grande</span></div><span class="check-badge badge-crit">crítico</span></div>
+      </div>
+    </section>
+
+    <!-- ── 09 COMPONENTES ── -->
+    <section id="componentes">
+      <div class="section-header">
+        <div class="section-number">09</div>
+        <h2>Componentes</h2>
+      </div>
+
+      <p>Cada componente en Figma debe ser un <strong style="color:var(--text)">Component reutilizable</strong> con sus variantes y estados diseñados explícitamente. El frontend no debe interpretar estados que no estén dibujados.</p>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>Componente</th><th>Estados obligatorios</th><th>Estados opcionales</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Button</td><td>Default · Hover · Active · Disabled · Loading</td><td>Icon-left · Icon-right · Icon-only</td></tr>
+          <tr><td>Input / Field</td><td>Empty · Focused · Filled · Error · Disabled</td><td>Con label · Con helper text</td></tr>
+          <tr><td>Link</td><td>Default · Hover · Visited · Focus</td><td>Inline · Standalone</td></tr>
+          <tr><td>Card</td><td>Default · Hover (si clickeable)</td><td>Skeleton · Empty state</td></tr>
+          <tr><td>Nav / Header</td><td>Default · Scrolled · Mobile open · Mobile cerrado</td><td>Con CTA · Sin CTA</td></tr>
+          <tr><td>Modal / Drawer</td><td>Abierto · Con overlay</td><td>Con scroll interno</td></tr>
+          <tr><td>Toast / Alert</td><td>Success · Error · Warning · Info</td><td>Con acción · Sin acción</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <div class="callout-icon">⚠️</div>
+        <p><strong>Animaciones:</strong> Si un elemento tiene animación, el diseñador la documenta en el handoff. Indicar: propiedad que anima, duración en ms, easing, trigger. Ej: <em style="color:var(--text-dim)">"opacity 0→1, translateY 1.25rem→0, 300ms ease-out, on scroll"</em></p>
+      </div>
+    </section>
+
+    <!-- ── 10 ICONOGRAFÍA ── -->
+    <section id="iconografia">
+      <div class="section-header">
+        <div class="section-number">10</div>
+        <h2>Iconografía</h2>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Sistema único de iconos</strong><span>Una sola biblioteca por proyecto. No mezclar Phosphor con Lucide con Material.</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Tamaños en REM estandarizados</strong><span>1rem · 1.25rem · 1.5rem · 2rem. Sin tamaños intermedios.</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Exportar como SVG limpio</strong><span>Sin grupos innecesarios, sin capas de clip ocultas, outlines expandidos.</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>currentColor definido</strong><span>Especificar si usa fill o stroke para que el frontend coloree con CSS.</span></div><span class="check-badge badge-req">requerido</span></div>
+      </div>
+    </section>
+
+    <!-- ── 11 FIGMA ── -->
+    <section id="figma">
+      <div class="section-header">
+        <div class="section-number">11</div>
+        <h2>Estructura en Figma</h2>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">Estructura de páginas · Figma File</div>
+        </div>
+        <pre><span class="comm">📄 Coding &amp; Co — [Nombre Proyecto]</span>
+
+<span class="key">📋 Cover</span>           <span class="comm">→ Nombre, versión, fecha, responsable</span>
+<span class="key">🎨 Design System</span>  <span class="comm">→ Tokens, colores, tipografía, spacing, iconos</span>
+<span class="key">🧩 Components</span>     <span class="comm">→ Todos los componentes con variantes y estados</span>
+<span class="key">📐 Templates</span>      <span class="comm">→ Page layouts reutilizables</span>
+<span class="key">🖥  120rem — Wide</span> <span class="comm">→ Pantallas en Full HD</span>
+<span class="key">💻  90rem — Desktop</span><span class="comm">→ Pantallas en Desktop estándar</span>
+<span class="key">📱  48rem — Tablet</span><span class="comm">→ Pantallas en Tablet</span>
+<span class="key">📲  24rem — Mobile</span><span class="comm">→ Pantallas en Mobile</span>
+<span class="key">🔄 Prototypes</span>     <span class="comm">→ Flujos interactivos (si aplica)</span>
+<span class="key">🗃  Archive</span>        <span class="comm">→ Pantallas descartadas. Nunca borrar, siempre archivar.</span></pre>
+      </div>
+
+      <h3>Naming de frames y capas</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <div class="code-label">Nomenclatura estandarizada</div>
+        </div>
+        <pre><span class="comm">── Frames de pantalla ──</span>
+<span class="key">90rem/home</span>
+<span class="key">90rem/about</span>
+<span class="key">90rem/product/detail</span>
+<span class="key">24rem/home</span>
+
+<span class="comm">── Componentes ──</span>
+<span class="key">btn/primary/default</span>
+<span class="key">btn/primary/hover</span>
+<span class="key">btn/secondary/disabled</span>
+<span class="key">input/text/error</span>
+
+<span class="comm">── Secciones ──</span>
+<span class="key">section/hero</span>
+<span class="key">section/features</span>
+<span class="key">section/cta</span></pre>
+      </div>
+    </section>
+
+    <!-- ── 12 ASSETS ── -->
+    <section id="assets">
+      <div class="section-header">
+        <div class="section-number">12</div>
+        <h2>Assets & Export</h2>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>Tipo</th><th>Formato</th><th>Escala</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Logo marca</td><td>SVG</td><td>—</td><td>Versión horizontal, vertical, ícono. Dark + light.</td></tr>
+          <tr><td>Iconos UI</td><td>SVG</td><td>—</td><td>currentColor en fill/stroke</td></tr>
+          <tr><td>Fotos</td><td>WebP + JPG fallback</td><td>1x, 2x</td><td>&lt;200KB. Nunca PNG para fotos.</td></tr>
+          <tr><td>Ilustraciones</td><td>SVG o PNG</td><td>1x, 2x</td><td>SVG si tiene &lt;50 elementos</td></tr>
+          <tr><td>OG Image</td><td>JPG</td><td>1x</td><td>1200×630px. El diseñador lo entrega listo.</td></tr>
+          <tr><td>Favicon</td><td>ICO + SVG</td><td>—</td><td>16px, 32px en .ico. SVG para modernos.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <div class="callout-icon">📦</div>
+        <p><strong>Naming de archivos:</strong> kebab-case siempre. Sin espacios ni mayúsculas. <code style="font-family:var(--font-mono);font-size:0.75rem;color:#B45309">hero-background-dark.webp</code> ✓ · <code style="font-family:var(--font-mono);font-size:0.75rem;color:var(--red)">Hero Background Dark.PNG</code> ✗</p>
+      </div>
+    </section>
+
+    <!-- ── 13 HANDOFF ── -->
+    <section id="handoff">
+      <div class="section-header">
+        <div class="section-number">13</div>
+        <h2>Developer Handoff</h2>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Link al Figma con acceso view verificado</strong><span>Comprobar con link en modo incógnito antes de enviar</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Design tokens exportados en JSON o CSS</strong><span>Nunca solo imágenes o capturas</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Assets en carpetas con naming correcto</strong><span>/icons · /images · /logos</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Fuentes: nombre, pesos y fuente de descarga</strong><span>Google Fonts / Adobe / comprada + licencia</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Especificación de grids: auto-fill o auto-fit + min REM</strong><span>Por cada sección con grid responsive</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Animaciones documentadas (propiedad, duración, easing, trigger)</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Mapa de pantallas y flujos de navegación</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>OG Image (1200×630) y Favicon</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon optional">○</div><div class="check-text"><strong>Video o referencia para animaciones complejas</strong></div><span class="check-badge badge-opt">opcional</span></div>
+        <div class="check-item"><div class="check-icon optional">○</div><div class="check-text"><strong>Prototipo Figma interactivo</strong></div><span class="check-badge badge-opt">opcional</span></div>
+      </div>
+    </section>
+
+    <!-- ── 14 FLUJO ── -->
+    <section id="flujo">
+      <div class="section-header">
+        <div class="section-number">14</div>
+        <h2>Flujo de trabajo</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Kick-off conjunto</strong><p>Diseñador y frontender revisan el brief juntos. Se definen restricciones técnicas ANTES de diseñar.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Design System primero</strong><p>Tokens, tipografía, colores y grid aprobados antes de avanzar con pantallas.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Wireframes (si aplica)</strong><p>Para proyectos complejos: validar estructura con frontend antes de aplicar visual.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Diseño de pantallas por breakpoint</strong><p>Diseñar 90rem primero, luego adaptar a 120rem, 48rem y 24rem.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Design review interno</strong><p>Verificar estados, responsive, tokens aplicados y assets exportados antes del handoff.</p></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-content"><strong>Handoff formal</strong><p>Link Figma + documento de handoff + carpeta de assets. No maquetar sin este paso completo.</p></div></div>
+        <div class="step"><div class="step-num">7</div><div class="step-content"><strong>Feedback loop en staging</strong><p>Frontend comparte avances. El diseñador revisa pixel accuracy y comportamiento responsive. No acumular feedback para el final.</p></div></div>
+        <div class="step"><div class="step-num">8</div><div class="step-content"><strong>QA conjunto antes del deploy</strong><p>Revisar en dispositivos reales. El diseñador aprueba en browser, no en Figma.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ── 15 NAMING ── -->
+    <section id="naming">
+      <div class="section-header">
+        <div class="section-number">15</div>
+        <h2>Naming Conventions</h2>
+      </div>
+
+      <table class="rule-table">
+        <thead>
+          <tr><th>Elemento</th><th>Formato</th><th>Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Archivos de assets</td><td><code>kebab-case</code></td><td>icon-arrow-right.svg</td></tr>
+          <tr><td>Páginas en Figma</td><td><code>Title Case</code></td><td>Design System · 90rem Desktop</td></tr>
+          <tr><td>Frames de pantalla</td><td><code>rem/pagina</code></td><td>90rem/home · 24rem/contact</td></tr>
+          <tr><td>Componentes</td><td><code>tipo/variant/state</code></td><td>btn/primary/hover</td></tr>
+          <tr><td>Design tokens CSS</td><td><code>--category-name</code></td><td>--color-brand-primary</td></tr>
+          <tr><td>Carpetas de assets</td><td><code>kebab-case</code></td><td>/icons · /hero-images · /logos</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ── 16 CHECKLIST ── -->
+    <section id="checklist">
+      <div class="section-header">
+        <div class="section-number">16</div>
+        <h2>Checklist final antes del handoff</h2>
+      </div>
+
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Pantallas en los 4 breakpoints (120rem, 90rem, 48rem, 24rem)</strong><span>Sin excepciones</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Layout Grids configurados y visibles en cada frame</strong></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Todos los textos usan Text Styles de Figma</strong><span>Sin texto suelto sin estilo aplicado</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Todos los colores usan Color Styles o Variables</strong><span>Sin valores hexa sueltos</span></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Grids responsivos documentados con auto-fill o auto-fit + min REM</strong></div><span class="check-badge badge-crit">crítico</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Todos los espaciados son múltiplos de 0.25rem</strong><span>Sin valores arbitrarios</span></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Componentes con todos los estados diseñados</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Assets exportados con naming kebab-case</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Acceso view al Figma verificado en modo incógnito</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Documento de handoff completo</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>OG Image y Favicon entregados</strong></div><span class="check-badge badge-req">requerido</span></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text"><strong>Contraste WCAG AA verificado</strong></div><span class="check-badge badge-req">requerido</span></div>
+      </div>
+
+      <div class="callout" style="margin-top:2rem">
+        <div class="callout-icon">🚀</div>
+        <p><strong>Si este checklist está al 100%:</strong> el frontender maqueta de forma autónoma, sin interrupciones. El objetivo de este documento es que el diseñador entregue todo lo que frontend necesita — la primera vez.</p>
+      </div>
+
+      <div class="divider"></div>
+      <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--text-muted);text-align:center">
+        Coding &amp; Company · Design System Guidelines v1.0 · Abril 2026<br>
+        Actualizar con cada proyecto que exponga nuevas necesidades.
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
