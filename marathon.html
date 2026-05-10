@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plan 21K — Seguimiento</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap');
+
+    :root {
+      --blue:       #3355DD;
+      --blue-dark:  #1E3DB5;
+      --blue-light: #5B79F0;
+      --blue-faint: #EEF1FC;
+      --bg:         #F0F1F4;
+      --surface:    #FFFFFF;
+      --surface2:   #F7F8FA;
+      --border:     #DDE0EA;
+      --text:       #252640;
+      --text-dim:   #4A4D6B;
+      --text-muted: #8890B0;
+      --green:      #22C55E;
+      --green-faint:#F0FDF4;
+      --red:        #EF4444;
+      --red-faint:  #FEF2F2;
+      --amber:      #F59E0B;
+      --amber-faint:#FFFBEB;
+      --purple:     #8B5CF6;
+      --purple-faint:#F5F3FF;
+      --font-display:'Barlow Condensed', sans-serif;
+      --font-body:  'Barlow', sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{font-size:16px;}
+    body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:.9375rem;line-height:1.6;}
+
+    /* ── Layout ── */
+    .layout{display:flex;min-height:100vh;}
+
+    /* ── Sidebar ── */
+    nav{width:14rem;min-width:14rem;background:var(--surface);border-right:1px solid var(--border);
+        display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;}
+    .nav-header{padding:1.25rem 1.25rem 1rem;border-bottom:1px solid var(--border);}
+    .nav-logo{font-family:var(--font-display);font-weight:900;font-size:1.25rem;color:var(--blue);letter-spacing:-.5px;}
+    .nav-sub{font-size:.75rem;color:var(--text-muted);margin-top:.15rem;}
+    .nav-section-label{font-size:.625rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+        color:var(--text-muted);padding:.9rem 1.25rem .4rem;}
+    nav a{display:flex;align-items:center;gap:.6rem;padding:.45rem 1.25rem;font-size:.8125rem;
+        color:var(--text-dim);text-decoration:none;border-radius:0;transition:background .1s,color .1s;cursor:pointer;}
+    nav a:hover{background:var(--blue-faint);color:var(--blue);}
+    nav a.active{background:var(--blue-faint);color:var(--blue);font-weight:600;}
+    .nav-badge{margin-left:auto;background:var(--blue-faint);color:var(--blue);
+        font-size:.625rem;font-weight:700;padding:.1rem .35rem;border-radius:4px;}
+    .nav-badge.done{background:var(--green-faint);color:#16a34a;}
+    .nav-phase{font-size:.7rem;color:var(--text-muted);padding:.2rem 1.25rem .1rem 2.4rem;}
+    .nav-today-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+    .nav-bottom{margin-top:auto;padding:1rem 1.25rem;border-top:1px solid var(--border);}
+    .progress-label{font-size:.75rem;color:var(--text-muted);margin-bottom:.4rem;}
+    .progress-bar{background:var(--border);border-radius:99px;height:6px;overflow:hidden;}
+    .progress-fill{height:100%;background:var(--blue);border-radius:99px;transition:width .4s;}
+
+    /* ── Main ── */
+    main{flex:1;overflow-y:auto;padding:2rem;}
+
+    /* ── Page header ── */
+    .page-header{margin-bottom:1.75rem;}
+    .page-header h1{font-family:var(--font-display);font-weight:900;font-size:2rem;letter-spacing:-.5px;}
+    .page-header p{color:var(--text-dim);margin-top:.25rem;}
+
+    /* ── Cards ── */
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;}
+    .card+.card{margin-top:1rem;}
+    .card-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;margin-bottom:.75rem;
+        display:flex;align-items:center;gap:.5rem;}
+    .card-title svg{opacity:.6;}
+
+    /* ── Today hero ── */
+    .today-hero{background:var(--blue);color:#fff;border:none;border-radius:16px;padding:1.5rem;}
+    .today-hero .date-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.7;}
+    .today-hero h2{font-family:var(--font-display);font-weight:900;font-size:2rem;margin:.15rem 0 .5rem;letter-spacing:-.5px;}
+    .today-hero .phase-tag{display:inline-block;background:rgba(255,255,255,.15);border-radius:6px;
+        padding:.2rem .6rem;font-size:.75rem;font-weight:600;margin-bottom:1rem;}
+    .today-sessions{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem;}
+    .today-session{background:rgba(255,255,255,.1);border-radius:10px;padding:.75rem 1rem;
+        display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;transition:background .15s;}
+    .today-session:hover{background:rgba(255,255,255,.2);}
+    .today-session.completed{background:rgba(34,197,94,.2);}
+    .session-icon{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.15);
+        display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem;}
+    .session-info{flex:1;}
+    .session-name{font-weight:600;font-size:.9rem;}
+    .session-desc{font-size:.8rem;opacity:.75;margin-top:.1rem;}
+    .session-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.4);
+        display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;transition:all .15s;}
+    .today-session.completed .session-check{background:var(--green);border-color:var(--green);}
+    .rest-day{text-align:center;padding:1.5rem;opacity:.8;}
+    .rest-day .rest-icon{font-size:2.5rem;margin-bottom:.5rem;}
+    .rest-day p{font-size:.9rem;opacity:.75;}
+
+    /* ── Week grid ── */
+    .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;margin-bottom:1.5rem;}
+    .day-cell{background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+        padding:.6rem .5rem;text-align:center;cursor:pointer;transition:all .15s;min-height:80px;
+        display:flex;flex-direction:column;align-items:center;gap:.2rem;}
+    .day-cell:hover{border-color:var(--blue-light);background:var(--blue-faint);}
+    .day-cell.selected{border-color:var(--blue);background:var(--blue-faint);box-shadow:0 0 0 2px var(--blue-faint);}
+    .day-cell.today-cell{border-color:var(--blue);background:var(--blue-faint);}
+    .day-cell.rest-cell{opacity:.6;}
+    .day-cell.done-cell{background:var(--green-faint);border-color:#86efac;}
+    .day-cell.race-cell{background:#7c3aed;border-color:#7c3aed;color:#fff;}
+    .day-name{font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);}
+    .day-cell.race-cell .day-name{color:rgba(255,255,255,.7);}
+    .day-num{font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:var(--text);}
+    .day-cell.race-cell .day-num{color:#fff;}
+    .day-type-dot{width:6px;height:6px;border-radius:50%;}
+    .day-tags{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;margin-top:.2rem;}
+    .day-tag{font-size:.55rem;padding:.1rem .3rem;border-radius:3px;font-weight:600;}
+    .tag-run{background:#dbeafe;color:#1d4ed8;}
+    .tag-strength{background:#fce7f3;color:#9d174d;}
+    .tag-mobility{background:#d1fae5;color:#065f46;}
+    .tag-rest{background:var(--surface2);color:var(--text-muted);}
+    .tag-quality{background:#fef3c7;color:#92400e;}
+    .tag-long{background:#ede9fe;color:#5b21b6;}
+    .tag-race{background:#fff;color:#7c3aed;}
+
+    /* ── Detail panel ── */
+    .detail-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem;}
+    .detail-date{font-family:var(--font-display);font-weight:900;font-size:1.5rem;}
+    .detail-label{color:var(--text-muted);font-size:.85rem;}
+    .session-block{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:.75rem;}
+    .session-block-header{padding:.75rem 1rem;display:flex;align-items:center;gap:.6rem;
+        background:var(--surface2);cursor:pointer;user-select:none;}
+    .session-block-header:hover{background:var(--blue-faint);}
+    .session-block-icon{font-size:1.1rem;}
+    .session-block-title{font-weight:700;font-size:.9rem;flex:1;}
+    .session-block-meta{font-size:.75rem;color:var(--text-muted);}
+    .session-block-chevron{color:var(--text-muted);transition:transform .2s;font-size:.8rem;}
+    .session-block-chevron.open{transform:rotate(180deg);}
+    .session-block-body{padding:1rem;border-top:1px solid var(--border);display:none;}
+    .session-block-body.open{display:block;}
+    .exercise-list{list-style:none;}
+    .exercise-item{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;
+        border-bottom:1px solid var(--border);font-size:.85rem;}
+    .exercise-item:last-child{border-bottom:none;}
+    .ex-num{width:20px;height:20px;border-radius:50%;background:var(--blue-faint);color:var(--blue);
+        font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+    .ex-text{flex:1;}
+    .ex-sets{color:var(--text-muted);font-size:.8rem;white-space:nowrap;}
+    .note-box{background:var(--amber-faint);border:1px solid #fde68a;border-radius:8px;
+        padding:.75rem 1rem;font-size:.82rem;color:#92400e;margin-top:.75rem;}
+    .note-box strong{display:block;margin-bottom:.2rem;}
+    .complete-btn{display:flex;align-items:center;gap:.5rem;background:var(--surface2);
+        border:1px solid var(--border);border-radius:8px;padding:.6rem 1rem;
+        font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--text-dim);
+        cursor:pointer;width:100%;margin-top:.5rem;transition:all .15s;}
+    .complete-btn:hover{background:var(--green-faint);border-color:#86efac;color:#15803d;}
+    .complete-btn.done{background:var(--green-faint);border-color:#86efac;color:#15803d;}
+    .complete-btn .check-circle{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;
+        display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+    /* ── Check-in ── */
+    .checkin-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+    .checkin-field label{font-size:.8rem;font-weight:600;color:var(--text-dim);display:block;margin-bottom:.3rem;}
+    .checkin-field input,.checkin-field select,.checkin-field textarea{
+        width:100%;border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;
+        font-family:var(--font-body);font-size:.85rem;color:var(--text);background:var(--surface2);
+        outline:none;transition:border .15s;}
+    .checkin-field input:focus,.checkin-field select:focus,.checkin-field textarea:focus{
+        border-color:var(--blue);background:#fff;}
+    .checkin-field textarea{resize:vertical;min-height:60px;}
+    .btn{background:var(--blue);color:#fff;border:none;border-radius:8px;
+        padding:.6rem 1.25rem;font-family:var(--font-body);font-size:.875rem;font-weight:600;
+        cursor:pointer;transition:background .15s;}
+    .btn:hover{background:var(--blue-dark);}
+    .btn-sm{padding:.4rem .85rem;font-size:.8rem;}
+    .btn-ghost{background:transparent;color:var(--text-dim);border:1px solid var(--border);}
+    .btn-ghost:hover{background:var(--surface2);color:var(--text);}
+
+    /* ── History entries ── */
+    .history-list{display:flex;flex-direction:column;gap:.6rem;max-height:320px;overflow-y:auto;}
+    .history-entry{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:.82rem;}
+    .history-entry-date{font-weight:700;color:var(--text-dim);font-size:.75rem;margin-bottom:.35rem;}
+    .history-metrics{display:flex;flex-wrap:wrap;gap:.4rem;}
+    .metric-chip{background:var(--blue-faint);color:var(--blue);border-radius:5px;padding:.15rem .45rem;font-size:.72rem;font-weight:600;}
+    .metric-chip.warn{background:var(--amber-faint);color:#b45309;}
+    .metric-chip.good{background:var(--green-faint);color:#15803d;}
+
+    /* ── Pace reference ── */
+    .pace-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+    .pace-table th{text-align:left;padding:.4rem .75rem;background:var(--surface2);
+        font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);}
+    .pace-table td{padding:.4rem .75rem;border-top:1px solid var(--border);}
+    .pace-table tr:hover td{background:var(--blue-faint);}
+    .zone-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.35rem;}
+
+    /* ── Safety rules ── */
+    .alert-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+    .alert-item{display:flex;gap:.5rem;align-items:flex-start;font-size:.83rem;}
+    .alert-item::before{content:"⚠";flex-shrink:0;}
+
+    /* ── Grid util ── */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+
+    /* ── Tabs ── */
+    .tabs{display:flex;gap:.25rem;background:var(--surface2);border:1px solid var(--border);
+        border-radius:10px;padding:.25rem;margin-bottom:1.25rem;}
+    .tab{flex:1;text-align:center;padding:.45rem;border-radius:7px;font-size:.82rem;font-weight:600;
+        color:var(--text-muted);cursor:pointer;transition:all .15s;}
+    .tab.active{background:var(--surface);color:var(--blue);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+    .tab-panel{display:none;}
+    .tab-panel.active{display:block;}
+
+    /* ── Race countdown ── */
+    .countdown-box{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;
+        border-radius:14px;padding:1.25rem;text-align:center;margin-bottom:1rem;}
+    .countdown-num{font-family:var(--font-display);font-weight:900;font-size:3rem;line-height:1;}
+    .countdown-label{font-size:.8rem;opacity:.75;margin-top:.2rem;}
+    .countdown-date{font-size:.85rem;opacity:.85;margin-top:.5rem;}
+
+    /* ── Objective badges ── */
+    .obj-cards{display:flex;flex-direction:column;gap:.5rem;}
+    .obj-card{border-radius:10px;padding:.75rem 1rem;border:1px solid transparent;}
+    .obj-a{background:#fef9c3;border-color:#fde047;color:#713f12;}
+    .obj-b{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a;}
+    .obj-c{background:#d1fae5;border-color:#6ee7b7;color:#064e3b;}
+    .obj-label{font-family:var(--font-display);font-weight:800;font-size:1.1rem;}
+    .obj-desc{font-size:.82rem;margin-top:.15rem;}
+
+    /* ── Responsive ── */
+    @media(max-width:900px){
+      nav{width:11rem;min-width:11rem;}
+      .grid-2,.grid-3{grid-template-columns:1fr;}
+      .checkin-grid{grid-template-columns:1fr;}
+      .week-grid{grid-template-columns:repeat(7,1fr);font-size:.7rem;}
+    }
+    @media(max-width:640px){
+      nav{display:none;}
+      main{padding:1rem;}
+      .week-grid{grid-template-columns:repeat(4,1fr);}
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── Sidebar ── -->
+<nav id="sidebar">
+  <div class="nav-header">
+    <div class="nav-logo">21K Plan</div>
+    <div class="nav-sub">23 ago · Objetivo 1h45</div>
+  </div>
+
+  <div class="nav-section-label">Vista</div>
+  <a onclick="showTab('hoy')" id="nav-hoy" class="active">
+    <span class="nav-today-dot"></span> Hoy
+  </a>
+  <a onclick="showTab('semana')" id="nav-semana">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Semana actual
+  </a>
+  <a onclick="showTab('plan')" id="nav-plan">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Plan completo
+  </a>
+  <a onclick="showTab('referencia')" id="nav-referencia">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Referencia
+  </a>
+  <a onclick="showTab('checkin')" id="nav-checkin">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Check-in semanal
+  </a>
+
+  <div class="nav-section-label">Semanas</div>
+  <div id="week-nav"></div>
+
+  <div class="nav-bottom">
+    <div class="progress-label">Progreso general <span id="progress-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main>
+  <!-- HOY -->
+  <div id="tab-hoy" class="tab-panel active">
+    <div class="page-header">
+      <h1 id="hoy-title">Hoy</h1>
+      <p id="hoy-sub"></p>
+    </div>
+    <div class="grid-2" style="gap:1rem;margin-bottom:1rem;">
+      <div class="countdown-box">
+        <div class="countdown-num" id="countdown-days">—</div>
+        <div class="countdown-label">días para la carrera</div>
+        <div class="countdown-date">23 de agosto de 2026</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;">
+        <div class="obj-cards">
+          <div class="obj-card obj-a"><span class="obj-label">A</span><div class="obj-desc">1h45m30s · 5:00/km</div></div>
+          <div class="obj-card obj-b"><span class="obj-label">B</span><div class="obj-desc">1h48-1h52, sano y fuerte</div></div>
+          <div class="obj-card obj-c"><span class="obj-label">C</span><div class="obj-desc">Terminar entero, sin recaída</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="hoy-content"></div>
+  </div>
+
+  <!-- SEMANA -->
+  <div id="tab-semana" class="tab-panel">
+    <div class="page-header">
+      <h1 id="semana-title">Semana actual</h1>
+      <p id="semana-sub"></p>
+    </div>
+    <div class="card">
+      <div class="week-grid" id="week-grid-cells"></div>
+      <div id="day-detail"></div>
+    </div>
+  </div>
+
+  <!-- PLAN -->
+  <div id="tab-plan" class="tab-panel">
+    <div class="page-header">
+      <h1>Plan completo — 15 semanas</h1>
+      <p>Del 11 de mayo al 23 de agosto de 2026</p>
+    </div>
+    <div id="plan-content"></div>
+  </div>
+
+  <!-- REFERENCIA -->
+  <div id="tab-referencia" class="tab-panel">
+    <div class="page-header">
+      <h1>Referencia</h1>
+      <p>Ritmos, ejercicios, nutrición y reglas de seguridad</p>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchSubTab('ritmos',this)">Ritmos / RPE</div>
+      <div class="tab" onclick="switchSubTab('fuerzaA',this)">Fuerza A</div>
+      <div class="tab" onclick="switchSubTab('fuerzaB',this)">Fuerza B</div>
+      <div class="tab" onclick="switchSubTab('movilidad',this)">Movilidad</div>
+      <div class="tab" onclick="switchSubTab('nutricion',this)">Nutrición</div>
+      <div class="tab" onclick="switchSubTab('seguridad',this)">Seguridad</div>
+    </div>
+    <div id="sub-ritmos" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">Zonas de entrenamiento</div>
+        <table class="pace-table">
+          <thead><tr><th>Zona</th><th>Ritmo</th><th>RPE</th><th>Sensación</th></tr></thead>
+          <tbody>
+            <tr><td><span class="zone-dot" style="background:#6ee7b7"></span>Caminata rápida</td><td>8:00/km</td><td>2</td><td>Muy cómodo</td></tr>
+            <tr><td><span class="zone-dot" style="background:#34d399"></span>Trote regenerativo</td><td>6:45-7:30/km</td><td>2-3</td><td>Podés hablar perfecto</td></tr>
+            <tr><td><span class="zone-dot" style="background:#3b82f6"></span>Trote fácil</td><td>6:10-6:45/km</td><td>3-4</td><td>Conversacional</td></tr>
+            <tr><td><span class="zone-dot" style="background:#60a5fa"></span>Ritmo medio</td><td>5:45-6:05/km</td><td>5</td><td>Controlado</td></tr>
+            <tr><td><span class="zone-dot" style="background:#f59e0b"></span>Tempo inicial</td><td>5:15-5:30/km</td><td>6-7</td><td>Exigente pero sostenible</td></tr>
+            <tr><td><span class="zone-dot" style="background:#f97316"></span>Ritmo 21K</td><td>5:00/km</td><td>7-8</td><td>Objetivo de carrera</td></tr>
+            <tr><td><span class="zone-dot" style="background:#ef4444"></span>Series cortas</td><td>4:35-4:55/km</td><td>8</td><td>Desde semana 7-8</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:.75rem;">
+          <strong>Regla de oro</strong>
+          El 80% del plan tiene que sentirse fácil. Si cada entrenamiento se transforma en una prueba de ego, no llegamos sanos.
+        </div>
+      </div>
+    </div>
+    <div id="sub-fuerzaA" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Fuerza A — Pierna, glúteo, tobillo y core</div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.75rem;">Lunes. Entrada en calor: 8 min bici suave + movilidad tobillo.</p>
+        <ul class="exercise-list" id="ref-fuerzaA"></ul>
+      </div>
+    </div>
+    <div id="sub-fuerzaB" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Fuerza B — Estabilidad, espalda y prevención</div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.75rem;">Jueves. Evitar peso muerto pesado si molesta L5-S1.</p>
+        <ul class="exercise-list" id="ref-fuerzaB"></ul>
+      </div>
+    </div>
+    <div id="sub-movilidad" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Rutina de movilidad diaria — 10-12 min</div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.75rem;">Todos los días o mínimo Lun/Mar/Jue/Sáb/Dom.</p>
+        <ul class="exercise-list" id="ref-movilidad"></ul>
+      </div>
+    </div>
+    <div id="sub-nutricion" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Nutrición deportiva</div>
+        <table class="pace-table">
+          <thead><tr><th>Nutriente</th><th>Objetivo diario</th></tr></thead>
+          <tbody>
+            <tr><td>Proteína</td><td>140-160 g/día</td></tr>
+            <tr><td>Carbohidratos</td><td>250-380 g (según carga)</td></tr>
+            <tr><td>Grasas</td><td>65-85 g/día</td></tr>
+            <tr><td>Agua</td><td>3 L/día + sales en fondos</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1rem;font-size:.85rem;">
+          <strong>Durante el entrenamiento</strong>
+          <table class="pace-table" style="margin-top:.5rem;">
+            <thead><tr><th>Duración</th><th>Qué usar</th></tr></thead>
+            <tbody>
+              <tr><td>Menos de 60 min</td><td>Agua</td></tr>
+              <tr><td>60-75 min</td><td>Agua; opcional isotónica</td></tr>
+              <tr><td>75-90 min</td><td>1 gel o 30 g carb/h</td></tr>
+              <tr><td>Más de 90 min</td><td>30-45 g carb/h</td></tr>
+              <tr><td>Carrera 21K</td><td>Gel min 35-40, min 70-75, opcional min 95</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box" style="margin-top:.75rem;">
+          <strong>Post-entrenamiento (dentro de 2 h)</strong>
+          25-35 g proteína + 60-90 g carbohidratos si fue fondo/calidad + agua con sodio.
+        </div>
+      </div>
+    </div>
+    <div id="sub-seguridad" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Reglas de seguridad — Para el entrenamiento</div>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.75rem;">Si aparece cualquiera de estos puntos, el entrenamiento se ajusta. No se empuja.</p>
+        <ul class="alert-list">
+          <li class="alert-item">Dolor de tobillo mayor a 3/10 durante el trote</li>
+          <li class="alert-item">Inflamación del tobillo esa tarde o al día siguiente</li>
+          <li class="alert-item">Sensación de inestabilidad o "se me va el tobillo"</li>
+          <li class="alert-item">Dolor lumbar que baja por pierna</li>
+          <li class="alert-item">Hormigueo, adormecimiento o pérdida de fuerza</li>
+          <li class="alert-item">Dolor que cambia tu pisada</li>
+          <li class="alert-item">Fatiga rara durante más de 3 días</li>
+        </ul>
+        <div class="note-box" style="margin-top:1rem;">
+          <strong>Plan B siempre disponible</strong>
+          Bici, caminata, movilidad o fuerza controlada. Nunca cero actividad por miedo al dolor — ajustamos el estímulo, no lo eliminamos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK-IN -->
+  <div id="tab-checkin" class="tab-panel">
+    <div class="page-header">
+      <h1>Check-in semanal</h1>
+      <p>Registrá cada domingo después del fondo largo</p>
+    </div>
+    <div class="card" style="max-width:640px;">
+      <div class="card-title">Nueva entrada</div>
+      <div class="checkin-grid">
+        <div class="checkin-field">
+          <label>Semana</label>
+          <select id="ci-week"></select>
+        </div>
+        <div class="checkin-field">
+          <label>Peso promedio semanal (kg)</label>
+          <input type="number" id="ci-peso" step="0.1" placeholder="ej. 88.5"/>
+        </div>
+        <div class="checkin-field">
+          <label>Dolor tobillo 0-10</label>
+          <input type="number" id="ci-tobillo" min="0" max="10" placeholder="0"/>
+        </div>
+        <div class="checkin-field">
+          <label>Dolor lumbar 0-10</label>
+          <input type="number" id="ci-lumbar" min="0" max="10" placeholder="0"/>
+        </div>
+        <div class="checkin-field">
+          <label>Sueño promedio (horas)</label>
+          <input type="number" id="ci-sueno" step="0.5" placeholder="7.5"/>
+        </div>
+        <div class="checkin-field">
+          <label>RPE fondo largo (1-10)</label>
+          <input type="number" id="ci-rpe" min="1" max="10" placeholder="ej. 6"/>
+        </div>
+        <div class="checkin-field">
+          <label>Ritmo fondo (min/km)</label>
+          <input type="text" id="ci-ritmo" placeholder="ej. 6:30"/>
+        </div>
+        <div class="checkin-field">
+          <label>FC promedio fondo (lpm)</label>
+          <input type="number" id="ci-fc" placeholder="ej. 145"/>
+        </div>
+      </div>
+      <div class="checkin-field" style="margin-top:.75rem;">
+        <label>Notas (hambre, ánimo, molestias, logros)</label>
+        <textarea id="ci-notas" rows="3" placeholder="¿Cómo fue la semana?"></textarea>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:1rem;">
+        <button class="btn" onclick="saveCheckin()">Guardar entrada</button>
+        <button class="btn btn-ghost" onclick="clearCheckin()">Limpiar</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem;max-width:640px;">
+      <div class="card-title">Historial de check-ins</div>
+      <div class="history-list" id="history-list"><p style="font-size:.85rem;color:var(--text-muted);">Aún no hay entradas registradas.</p></div>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────────────
+
+const FUERZA_A = [
+  {name:"Prensa de piernas",sets:"3 x 10"},
+  {name:"Hip thrust",sets:"3 x 10"},
+  {name:"Step-up bajo",sets:"3 x 8 por pierna"},
+  {name:"Curl femoral en máquina",sets:"3 x 10"},
+  {name:"Elevación de gemelos parado",sets:"3 x 12-15"},
+  {name:"Elevación de sóleo sentado (rodilla flexionada)",sets:"3 x 12-15"},
+  {name:"Dead bug",sets:"3 x 8 por lado"},
+  {name:"Plancha lateral",sets:"3 x 25-35 seg por lado"},
+  {name:"Equilibrio a una pierna",sets:"3 x 30 seg por lado"},
+];
+
+const FUERZA_B = [
+  {name:"Sentadilla goblet a cajón",sets:"3 x 8"},
+  {name:"Peso muerto rumano con mancuernas (solo si no molesta L5-S1)",sets:"3 x 8"},
+  {name:"Split squat asistido",sets:"3 x 8 por pierna"},
+  {name:"Remo en polea",sets:"3 x 10"},
+  {name:"Jalón al pecho",sets:"3 x 10"},
+  {name:"Tibialis raises contra pared",sets:"3 x 15"},
+  {name:"Pallof press",sets:"3 x 12 por lado"},
+  {name:"Bird dog",sets:"3 x 8 por lado"},
+  {name:"Caminata lateral con minibanda",sets:"3 x 12 pasos por lado"},
+];
+
+const MOVILIDAD = [
+  {name:"Cat-camel",sets:"8 repeticiones"},
+  {name:"Respiración 90/90",sets:"5 respiraciones profundas"},
+  {name:"Movilidad de tobillo contra pared",sets:"10 por lado"},
+  {name:"Estiramiento de flexor de cadera",sets:"40 seg por lado"},
+  {name:"Estiramiento de gemelo",sets:"40 seg por lado"},
+  {name:"Estiramiento de sóleo",sets:"40 seg por lado"},
+  {name:"Dead bug suave",sets:"2 x 8"},
+  {name:"Equilibrio a una pierna",sets:"2 x 30 seg por lado"},
+];
+
+// ─────────────────────────────────────────────────────────────────
+// PLAN DATA — helper to build day objects
+// ─────────────────────────────────────────────────────────────────
+
+function runSession(title, items, note){
+  return {type:"run",icon:"🏃",title,items,note};
+}
+function strengthSession(which){
+  const light = which === "AL" || which === "BL";
+  const isA = which === "A" || which === "AL";
+  return {
+    type:"strength",icon:"💪",
+    title: isA ? "Fuerza A — Pierna, glúteo, tobillo, core" : "Fuerza B — Estabilidad, espalda, prevención",
+    items: isA ? FUERZA_A.map(e=>({name:e.name,sets:e.sets})) : FUERZA_B.map(e=>({name:e.name,sets:e.sets})),
+    note: light ? "Sesión liviana: RPE 5/10, técnica perfecta, reducir carga habitual." : "RPE 6/10. Técnica perfecta antes que peso.",
+    isExercise: true,
+  };
+}
+function mobilitySession(){
+  return {type:"mobility",icon:"🧘",title:"Movilidad — 10-12 min",
+    items: MOVILIDAD.map(e=>({name:e.name,sets:e.sets})),
+    note:"Hacela a la mañana o antes de dormir.",isExercise:true};
+}
+function restDay(){return null;}
+
+// Each week: array of 7 days (Mon–Sun)
+// days: [{date,label,sessions:[],badge,note}]
+
+function makeDate(y,m,d){
+  // m is 1-based
+  return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+const WEEKS = [
+  // ── WEEK 1: May 11-17 ─────────────────────────────────────────
+  {
+    num:1, label:"Semana 1 — Adaptación",
+    phase:"Fase 1: Adaptación y blindaje",
+    dateRange:"11-17 mayo",
+    days:[
+      {date:"2026-05-11",label:"Lunes",badge:"Test inicial",sessions:[
+        runSession("Test 20 min — Punto de partida",[
+          "Entrada en calor: 8 min caminata rápida + movilidad tobillo/cadera",
+          "20 min trote suave (6:20-6:50/km) — ritmo libre, no forzar",
+          "Alternativa si hay molestias: 4 × (4 min trote + 1 min caminata)",
+          "Vuelta a la calma: 5-8 min caminata",
+        ],"Registrá: distancia, ritmo promedio, FC promedio, FC máx, RPE, dolor tobillo 0-10, dolor lumbar 0-10, cómo amanecés mañana."),
+        strengthSession("AL"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-12",label:"Martes",sessions:[
+        runSession("30 min caminata/trote suave",[
+          "Sin mirar ritmo. Objetivo: terminar mejor de lo que empezaste.",
+          "Trote regenerativo (6:45-7:30/km) RPE 2-3 o caminata rápida si hay molestias",
+        ],"Sin presión de ritmo. Dejá que el cuerpo se recupere del test."),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-13",label:"Miércoles",sessions:null},
+      {date:"2026-05-14",label:"Jueves",sessions:[
+        runSession("30 min trote fácil",[
+          "Trote fácil RPE 3-4 (6:10-6:45/km)",
+          "Conversacional — podés hablar durante toda la sesión",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-15",label:"Viernes",sessions:[
+        mobilitySession(),
+      ]},
+      {date:"2026-05-16",label:"Sábado",sessions:[
+        runSession("30 min trote fácil",[
+          "Trote fácil RPE 3-4",
+          "5 min caminata al final",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-17",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("45 min fondo suave",[
+          "Trote muy suave, RPE 3-4 (6:20-7:00/km)",
+          "Alternativa si tobillo se carga: 9 × (4 min trote + 1 min caminata)",
+          "Hidratación: agua. Sin gel esta semana.",
+        ],"Primer fondo. Prioridad: llegar sin dolor. El ritmo no importa hoy."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 2: May 18-24 ─────────────────────────────────────────
+  {
+    num:2, label:"Semana 2 — Construcción base",
+    phase:"Fase 1: Adaptación y blindaje",
+    dateRange:"18-24 mayo",
+    days:[
+      {date:"2026-05-18",label:"Lunes",sessions:[
+        runSession("30 min trote fácil",[
+          "Trote fácil RPE 3-4 (6:10-6:45/km)",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-19",label:"Martes",badge:"Calidad",sessions:[
+        runSession("35 min fácil + 4 × 20\" alegres",[
+          "25 min trote fácil RPE 3-4",
+          "4 × 20\" a ritmo vivo (5:20-5:40/km), entre repeticiones volvé a fácil",
+          "5 min vuelta a la calma",
+        ],"\"Alegre\" no es sprint. Es controlado y con buena técnica de carrera."),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-20",label:"Miércoles",sessions:null},
+      {date:"2026-05-21",label:"Jueves",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-22",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-05-23",label:"Sábado",sessions:[
+        runSession("30 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-24",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("55 min fondo suave",[
+          "Todo a RPE 3-4 (6:20-7:00/km)",
+          "Agua. Sin gel.",
+        ]),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 3: May 25-31 ─────────────────────────────────────────
+  {
+    num:3, label:"Semana 3 — Primer tempo",
+    phase:"Fase 1: Adaptación y blindaje",
+    dateRange:"25-31 mayo",
+    days:[
+      {date:"2026-05-25",label:"Lunes",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-26",label:"Martes",badge:"Calidad",sessions:[
+        runSession("40 min: tempo progresivo",[
+          "10 min trote fácil RPE 3-4",
+          "15 min a ritmo medio (5:45-6:05/km) RPE 5",
+          "10 min trote fácil vuelta a la calma",
+        ],"Primera sesión de ritmo medio. Controlado y sostenible."),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-27",label:"Miércoles",sessions:null},
+      {date:"2026-05-28",label:"Jueves",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-29",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-05-30",label:"Sábado",sessions:[
+        runSession("30 min fácil + 5 × 20\" técnica",[
+          "25 min trote fácil",
+          "5 × 20\" con aceleraciones controladas + buena técnica de zancada",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-05-31",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("65 min fondo suave",[
+          "Todo a RPE 3-4",
+          "Agua. Si dura más de 60 min: isotónica opcional.",
+        ]),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 4: Jun 1-7 ──────────────────────────────────────────
+  {
+    num:4, label:"Semana 4 — Descarga",
+    phase:"Fase 1: Adaptación y blindaje",
+    dateRange:"1-7 junio",
+    days:[
+      {date:"2026-06-01",label:"Lunes",sessions:[
+        runSession("30 min trote fácil",[
+          "Trote fácil RPE 3-4 — semana de descarga, volumen baja",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-02",label:"Martes",badge:"Calidad",sessions:[
+        runSession("35 min con 8 × 1' vivo / 1' suave",[
+          "8 min entrada en calor fácil",
+          "8 × (1 min a 5:20-5:40/km + 1 min trote suave recuperación)",
+          "5 min vuelta a la calma",
+        ],"\"Vivo\" = controlado. No más de RPE 7. La recuperación es clave."),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-03",label:"Miércoles",sessions:null},
+      {date:"2026-06-04",label:"Jueves",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-05",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-06-06",label:"Sábado",sessions:[
+        runSession("25-30 min trote fácil",[
+          "Trote fácil RPE 3",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-07",label:"Domingo",badge:"Fondo descarga",sessions:[
+        runSession("50 min fondo suave — descarga",[
+          "RPE 3-4, sin presión",
+        ],"Semana de descarga. Llegar fresco a la fase 2."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 5: Jun 8-14 ─────────────────────────────────────────
+  {
+    num:5, label:"Semana 5 — Primeros tempos",
+    phase:"Fase 2: Base aeróbica",
+    dateRange:"8-14 junio",
+    days:[
+      {date:"2026-06-08",label:"Lunes",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-09",label:"Martes",badge:"Calidad",sessions:[
+        runSession("6 × 3' a 5:25-5:35/km",[
+          "10 min entrada en calor fácil",
+          "6 × 3 min a 5:25-5:35/km, recuperación 2 min trote suave entre c/u",
+          "8 min vuelta a la calma",
+        ],"Primera sesión de tempo en bloques. Ritmo controlado, no empujar."),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-10",label:"Miércoles",sessions:null},
+      {date:"2026-06-11",label:"Jueves",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-12",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-06-13",label:"Sábado",sessions:[
+        runSession("35 min fácil + 5 × 20\" técnica",[
+          "30 min trote fácil",
+          "5 × 20\" aceleraciones controladas",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-14",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("75 min fondo",[
+          "Todo a RPE 3-4",
+          "Hidratación: agua + considerar isotónica desde la hora",
+        ]),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 6: Jun 15-21 ────────────────────────────────────────
+  {
+    num:6, label:"Semana 6 — Tempo sostenido",
+    phase:"Fase 2: Base aeróbica",
+    dateRange:"15-21 junio",
+    days:[
+      {date:"2026-06-15",label:"Lunes",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-16",label:"Martes",badge:"Calidad",sessions:[
+        runSession("3 × 8' a 5:20-5:30/km",[
+          "10 min entrada en calor fácil",
+          "3 × 8 min a 5:20-5:30/km, recuperación 3 min trote suave",
+          "8 min vuelta a la calma",
+        ],"Blocks más largos. Si el segundo bloque se va a 5:15 sin esfuerzo, no cambies — mantené el plan."),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-17",label:"Miércoles",sessions:null},
+      {date:"2026-06-18",label:"Jueves",sessions:[
+        runSession("50 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-19",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-06-20",label:"Sábado",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-21",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("85 min fondo",[
+          "Todo a RPE 3-4",
+          "Agua + isotónica desde los 60 min. Primer fondo largo de verdad.",
+        ],"Empezá a planificar el gel aquí si durás más de 75 min."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 7: Jun 22-28 ────────────────────────────────────────
+  {
+    num:7, label:"Semana 7 — Primeras series",
+    phase:"Fase 2: Base aeróbica",
+    dateRange:"22-28 junio",
+    days:[
+      {date:"2026-06-22",label:"Lunes",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-23",label:"Martes",badge:"Series",sessions:[
+        runSession("10 × 1' a 4:55-5:05/km",[
+          "10 min entrada en calor fácil",
+          "10 × 1 min a 4:55-5:05/km, recuperación 1 min trote suave",
+          "8 min vuelta a la calma",
+        ],"Primera vez a ritmo sub-5:05. RPE 8 en la parte fuerte. La recuperación es activa, no caminata."),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-24",label:"Miércoles",sessions:null},
+      {date:"2026-06-25",label:"Jueves",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-26",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-06-27",label:"Sábado",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-28",label:"Domingo",badge:"Fondo descarga",sessions:[
+        runSession("75 min fondo — descarga",[
+          "RPE 3-4. Semana de mucha calidad → fondo más corto.",
+        ],"Semana de descarga relativa después de las series."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 8: Jun 29 – Jul 5 ────────────────────────────────────
+  {
+    num:8, label:"Semana 8 — Pico base",
+    phase:"Fase 2: Base aeróbica",
+    dateRange:"29 jun – 5 jul",
+    days:[
+      {date:"2026-06-29",label:"Lunes",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-06-30",label:"Martes",badge:"Calidad",sessions:[
+        runSession("2 × 12' a 5:10-5:20/km",[
+          "10 min entrada en calor",
+          "2 × 12 min a 5:10-5:20/km, recuperación 4 min trote suave",
+          "8 min vuelta a la calma",
+        ],"Bloques largos cerca del ritmo objetivo. Foco en mantener cadencia uniforme."),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-01",label:"Miércoles",sessions:null},
+      {date:"2026-07-02",label:"Jueves",sessions:[
+        runSession("50 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-03",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-07-04",label:"Sábado",sessions:[
+        runSession("40 min fácil + 6 × 20\" técnica",[
+          "34 min trote fácil",
+          "6 × 20\" aceleraciones controladas",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-05",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("95 min fondo",[
+          "RPE 3-4. Primer fondo de 95 min.",
+          "Agua + gel desde los 75 min (primer entrenamiento con gel para probar estómago)",
+        ],"Probar el primer gel aquí: mismo que usarás en carrera. Nunca estrenar en carrera."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 9: Jul 6-12 ─────────────────────────────────────────
+  {
+    num:9, label:"Semana 9 — Específico 21K",
+    phase:"Fase 3: Bloque específico",
+    dateRange:"6-12 julio",
+    days:[
+      {date:"2026-07-06",label:"Lunes",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-07",label:"Martes",badge:"800m",sessions:[
+        runSession("6 × 800 m a 4:45-4:55/km",[
+          "10 min entrada en calor",
+          "6 × 800 m a 4:45-4:55/km, recuperación 400 m trote suave",
+          "10 min vuelta a la calma",
+        ],"Ritmo más rápido del plan hasta ahora. Controlá tobillo después."),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-08",label:"Miércoles",sessions:null},
+      {date:"2026-07-09",label:"Jueves",sessions:[
+        runSession("50 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-10",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-07-11",label:"Sábado",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-12",label:"Domingo",badge:"Fondo largo",sessions:[
+        runSession("105 min fondo",[
+          "RPE 3-4. El fondo más largo hasta ahora.",
+          "Gel en min 45 + min 80. Agua constante.",
+        ],"105 min. Practicá la estrategia de gel de carrera."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 10: Jul 13-19 ───────────────────────────────────────
+  {
+    num:10, label:"Semana 10 — Test 6K",
+    phase:"Fase 3: Bloque específico",
+    dateRange:"13-19 julio",
+    days:[
+      {date:"2026-07-13",label:"Lunes",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-14",label:"Martes",badge:"Test",sessions:[
+        runSession("Test controlado: 6 km a ritmo sostenido",[
+          "10 min entrada en calor",
+          "6 km a ritmo sostenido — sin morir. Dejá que el ritmo salga naturalmen­te.",
+          "5 min caminata al final",
+        ],"Registrá ritmo promedio y FC. Esto dará la imagen del objetivo A real."),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-15",label:"Miércoles",sessions:null},
+      {date:"2026-07-16",label:"Jueves",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-17",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-07-18",label:"Sábado",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-19",label:"Domingo",badge:"Fondo descarga",sessions:[
+        runSession("80 min fondo — descarga",[
+          "RPE 3-4. Semana de descarga después del test.",
+        ],"Semana de descarga. Asimilar carga acumulada."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 11: Jul 20-26 ───────────────────────────────────────
+  {
+    num:11, label:"Semana 11 — 18K",
+    phase:"Fase 3: Bloque específico",
+    dateRange:"20-26 julio",
+    days:[
+      {date:"2026-07-20",label:"Lunes",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-21",label:"Martes",badge:"2K x 3",sessions:[
+        runSession("3 × 2 km a 5:00-5:05/km",[
+          "10 min entrada en calor",
+          "3 × 2 km a 5:00-5:05/km, recuperación 3 min trote suave",
+          "10 min vuelta a la calma",
+        ],"Por primera vez a ritmo exacto de objetivo. Control máximo."),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-22",label:"Miércoles",sessions:null},
+      {date:"2026-07-23",label:"Jueves",sessions:[
+        runSession("55 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-24",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-07-25",label:"Sábado",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-26",label:"Domingo",badge:"18 km",sessions:[
+        runSession("18 km suave — últimos 3 km a ritmo",[
+          "15 km a RPE 3-4 (6:20-7:00/km)",
+          "Últimos 3 km a 5:25-5:35/km — controlado",
+          "Gel min 45 + min 80",
+        ],"Primer fondo con tramos a ritmo. Escuchá el cuerpo."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 12: Jul 27 – Aug 2 ──────────────────────────────────
+  {
+    num:12, label:"Semana 12 — 19K",
+    phase:"Fase 3: Bloque específico",
+    dateRange:"27 jul – 2 ago",
+    days:[
+      {date:"2026-07-27",label:"Lunes",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("A"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-28",label:"Martes",badge:"Series 1K",sessions:[
+        runSession("4 × 1 km a 4:45-4:55/km",[
+          "10 min entrada en calor",
+          "4 × 1 km a 4:45-4:55/km, recuperación 2 min",
+          "8 min vuelta a la calma",
+        ],"Ritmo más exigente del plan. Si el tobillo responde bien es señal de que llegamos."),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-29",label:"Miércoles",sessions:null},
+      {date:"2026-07-30",label:"Jueves",sessions:[
+        runSession("50 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("B"),
+        mobilitySession(),
+      ]},
+      {date:"2026-07-31",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-08-01",label:"Sábado",sessions:[
+        runSession("40 min fácil + 6 × 20\" técnica",[
+          "34 min trote fácil",
+          "6 × 20\" aceleraciones",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-02",label:"Domingo",badge:"19 km",sessions:[
+        runSession("19 km fondo suave",[
+          "Todo a RPE 3-4",
+          "Gel min 45 + min 80",
+        ],"Segundo fondo largo cercano a la distancia de carrera."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 13: Aug 3-9 ─────────────────────────────────────────
+  {
+    num:13, label:"Semana 13 — Semana clave",
+    phase:"Fase 3: Bloque específico",
+    dateRange:"3-9 agosto",
+    days:[
+      {date:"2026-08-03",label:"Lunes",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4. Semana más importante del plan.",
+        ]),
+        strengthSession("AL"),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-04",label:"Martes",badge:"3K x 3",sessions:[
+        runSession("3 × 3 km a 5:05/km",[
+          "10 min entrada en calor",
+          "3 × 3 km a 5:05/km, recuperación 4 min trote suave",
+          "10 min vuelta a la calma",
+        ],"El trabajo específico más largo. Si llegás aquí sano, la carrera está asegurada."),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-05",label:"Miércoles",sessions:null},
+      {date:"2026-08-06",label:"Jueves",sessions:[
+        runSession("45 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        strengthSession("BL"),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-07",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-08-08",label:"Sábado",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3-4",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-09",label:"Domingo",badge:"20 km",sessions:[
+        runSession("20 km — 2 bloques de 4 km a ritmo",[
+          "12 km a RPE 3-4",
+          "4 km a 5:10-5:15/km (bloque 1)",
+          "2 km fácil",
+          "4 km a 5:10-5:15/km (bloque 2)",
+          "Gel min 45 + min 75 + opcional min 95",
+        ],"El fondo simulacro. Estrategia de carrera completa. Bienvenido a la semana más importante."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 14: Aug 10-16 ───────────────────────────────────────
+  {
+    num:14, label:"Semana 14 — Taper",
+    phase:"Fase 4: Taper",
+    dateRange:"10-16 agosto",
+    days:[
+      {date:"2026-08-10",label:"Lunes",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3-4. Empieza el taper.",
+        ]),
+        strengthSession("AL"),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-11",label:"Martes",badge:"Calidad",sessions:[
+        runSession("2 × 3 km a 5:00-5:05/km",[
+          "10 min entrada en calor",
+          "2 × 3 km a 5:00-5:05/km, recuperación 4 min",
+          "8 min vuelta a la calma",
+        ],"Última sesión de calidad real. Confirmar que el ritmo fluye."),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-12",label:"Miércoles",sessions:null},
+      {date:"2026-08-13",label:"Jueves",sessions:[
+        runSession("40 min trote fácil",[
+          "Trote fácil RPE 3. Sin fuerza esta semana.",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-14",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-08-15",label:"Sábado",sessions:[
+        runSession("30 min fácil + 4 × 20\" técnica",[
+          "26 min trote fácil",
+          "4 × 20\" con aceleraciones controladas — activar las piernas",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-16",label:"Domingo",badge:"14-15 km",sessions:[
+        runSession("14-15 km cómodo",[
+          "Todo a RPE 3-4. Nada heroico.",
+          "Agua + isotónica. Practicá la logística de carrera.",
+        ],"Último fondo largo real. Mentalmente entrás en modo carrera."),
+        mobilitySession(),
+      ]},
+    ],
+  },
+  // ── WEEK 15: Aug 17-23 ───────────────────────────────────────
+  {
+    num:15, label:"Semana 15 — Carrera",
+    phase:"Fase 4: Taper final",
+    dateRange:"17-23 agosto",
+    days:[
+      {date:"2026-08-17",label:"Lunes",sessions:[
+        runSession("35 min trote fácil",[
+          "Trote fácil RPE 3. Piernas frescas. Sin estrés.",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-18",label:"Martes",badge:"Activación",sessions:[
+        runSession("5 × 3' a 5:00/km",[
+          "10 min entrada en calor",
+          "5 × 3 min a 5:00/km, recuperación 2 min trote suave",
+          "8 min vuelta a la calma",
+        ],"Recordar el ritmo de carrera. Ligero, confiado."),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-19",label:"Miércoles",sessions:null},
+      {date:"2026-08-20",label:"Jueves",sessions:[
+        runSession("25-30 min muy fácil",[
+          "RPE 2-3. Paseo con ritmo.",
+        ]),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-21",label:"Viernes",sessions:[mobilitySession()]},
+      {date:"2026-08-22",label:"Sábado",sessions:[
+        runSession("15-20 min shakeout (opcional)",[
+          "Muy suave. Solo para activar piernas el día previo.",
+          "Si preferís descansar: movilidad y caminata.",
+        ],"Preparar ropa, chip, geles, calzado. Dormir temprano."),
+        mobilitySession(),
+      ]},
+      {date:"2026-08-23",label:"Domingo",badge:"CARRERA 21K",sessions:[
+        runSession("CARRERA 21K — 23 de agosto 2026",[
+          "Gel 1: minuto 35-40",
+          "Gel 2: minuto 70-75",
+          "Gel 3 (opcional): minuto 95, solo si lo probaste en fondos",
+          "Primeros 5 km: conservar. No salir con adrenalina.",
+          "Km 6-15: ritmo objetivo 5:00/km constante",
+          "Km 16-21: lo que quede en las piernas",
+        ],"¡Todo el plan desemboca aquí. Disfrutá el proceso."),
+      ]},
+    ],
+  },
+];
+
+// ─────────────────────────────────────────────────────────────────
+// STORAGE HELPERS
+// ─────────────────────────────────────────────────────────────────
+
+function storageKey(date, sessionIdx){
+  return `marathon_done_${date}_${sessionIdx}`;
+}
+function isDone(date, sessionIdx){
+  return localStorage.getItem(storageKey(date,sessionIdx)) === '1';
+}
+function toggleDone(date, sessionIdx){
+  const k = storageKey(date,sessionIdx);
+  if(localStorage.getItem(k)==='1') localStorage.removeItem(k);
+  else localStorage.setItem(k,'1');
+}
+function dayCompleted(day){
+  if(!day.sessions) return false;
+  return day.sessions.every((_,i)=>isDone(day.date,i));
+}
+
+// ─────────────────────────────────────────────────────────────────
+// COMPUTED STATE
+// ─────────────────────────────────────────────────────────────────
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+function daysUntilRace(){
+  const race = new Date('2026-08-23');
+  const now = new Date();
+  now.setHours(0,0,0,0);
+  return Math.max(0,Math.ceil((race-now)/(1000*60*60*24)));
+}
+function findTodayDay(){
+  const t = today();
+  for(const w of WEEKS){
+    for(const d of w.days){
+      if(d.date===t) return {week:w,day:d};
+    }
+  }
+  return null;
+}
+function findCurrentWeek(){
+  const t = today();
+  for(const w of WEEKS){
+    for(const d of w.days){
+      if(d.date===t) return w;
+    }
+  }
+  // Return last week if past end
+  if(t > WEEKS[WEEKS.length-1].days[6].date) return WEEKS[WEEKS.length-1];
+  return WEEKS[0];
+}
+
+// ─────────────────────────────────────────────────────────────────
+// PROGRESS
+// ─────────────────────────────────────────────────────────────────
+
+function computeProgress(){
+  let total=0,done=0;
+  for(const w of WEEKS){
+    for(const d of w.days){
+      if(!d.sessions) continue;
+      for(let i=0;i<d.sessions.length;i++){
+        total++;
+        if(isDone(d.date,i)) done++;
+      }
+    }
+  }
+  return total===0?0:Math.round((done/total)*100);
+}
+function updateProgress(){
+  const pct = computeProgress();
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+}
+
+// ─────────────────────────────────────────────────────────────────
+// RENDER HELPERS
+// ─────────────────────────────────────────────────────────────────
+
+function sessionTypeTag(type){
+  const map={run:'tag-run',strength:'tag-strength',mobility:'tag-mobility'};
+  const label={run:'Running',strength:'Fuerza',mobility:'Movilidad'};
+  return `<span class="day-tag ${map[type]||''}">${label[type]||type}</span>`;
+}
+
+function renderSessionBlock(session, date, idx){
+  const done = isDone(date,idx);
+  const bodyId = `sb-body-${date}-${idx}`;
+  const chevId = `sb-chev-${date}-${idx}`;
+  const btnId  = `sb-btn-${date}-${idx}`;
+
+  let bodyHtml='';
+  if(session.isExercise){
+    bodyHtml='<ul class="exercise-list">';
+    session.items.forEach((ex,i)=>{
+      bodyHtml+=`<li class="exercise-item">
+        <span class="ex-num">${i+1}</span>
+        <span class="ex-text">${ex.name}</span>
+        <span class="ex-sets">${ex.sets}</span>
+      </li>`;
+    });
+    bodyHtml+='</ul>';
+  } else {
+    bodyHtml='<ul class="exercise-list">';
+    session.items.forEach((item,i)=>{
+      bodyHtml+=`<li class="exercise-item">
+        <span class="ex-num">${i+1}</span>
+        <span class="ex-text">${item}</span>
+      </li>`;
+    });
+    bodyHtml+='</ul>';
+  }
+  if(session.note){
+    bodyHtml+=`<div class="note-box"><strong>Nota</strong>${session.note}</div>`;
+  }
+
+  const checkIcon = done
+    ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+    : '';
+  bodyHtml+=`<button class="complete-btn ${done?'done':''}" id="${btnId}" onclick="toggleSession('${date}',${idx})">
+    <span class="check-circle">${checkIcon}</span>
+    ${done?'Completado — clic para desmarcar':'Marcar como completado'}
+  </button>`;
+
+  return `
+    <div class="session-block">
+      <div class="session-block-header" onclick="toggleBlock('${bodyId}','${chevId}')">
+        <span class="session-block-icon">${session.icon}</span>
+        <span class="session-block-title">${session.title}</span>
+        <span class="session-block-meta" id="${btnId}-badge">${done?'✓':''}</span>
+        <span class="session-block-chevron" id="${chevId}">▾</span>
+      </div>
+      <div class="session-block-body" id="${bodyId}">${bodyHtml}</div>
+    </div>`;
+}
+
+function toggleBlock(bodyId, chevId){
+  const body=document.getElementById(bodyId);
+  const chev=document.getElementById(chevId);
+  body.classList.toggle('open');
+  chev.classList.toggle('open');
+}
+
+function toggleSession(date,idx){
+  toggleDone(date,idx);
+  // Re-render everything that depends on completion state
+  renderHoy();
+  const cw = findCurrentWeek();
+  renderWeekGrid(cw);
+  renderDayDetail(selectedDay || findTodayDay()?.day);
+  updateProgress();
+  renderWeekNav();
+}
+
+// ─────────────────────────────────────────────────────────────────
+// HOY TAB
+// ─────────────────────────────────────────────────────────────────
+
+function renderHoy(){
+  document.getElementById('countdown-days').textContent = daysUntilRace();
+  const found = findTodayDay();
+  const t = today();
+
+  if(!found){
+    // Before start or after race
+    if(t < '2026-05-11'){
+      document.getElementById('hoy-title').textContent='Semana 0 — Pre-inicio';
+      document.getElementById('hoy-sub').textContent='El plan arranca el lunes 11 de mayo. Caminata y movilidad esta semana.';
+      document.getElementById('hoy-content').innerHTML=`
+        <div class="card">
+          <div class="card-title">Esta semana (hasta el 10 de mayo)</div>
+          <ul class="exercise-list">
+            <li class="exercise-item"><span class="ex-num">1</span><span class="ex-text">Caminata 35-45 min jueves y viernes</span></li>
+            <li class="exercise-item"><span class="ex-num">2</span><span class="ex-text">Movilidad 10 min</span></li>
+            <li class="exercise-item"><span class="ex-num">3</span><span class="ex-text">Trote muy suave 15-20 min el sábado (solo si tobillo y espalda están perfectos)</span></li>
+            <li class="exercise-item"><span class="ex-num">4</span><span class="ex-text">Descanso o caminata liviana el domingo</span></li>
+          </ul>
+          <div class="note-box" style="margin-top:.75rem;"><strong>Regla esta semana</strong>Nada de fútbol, piques, cambios de dirección o gimnasio pesado.</div>
+        </div>`;
+      return;
+    }
+    if(t > '2026-08-23'){
+      document.getElementById('hoy-title').textContent='¡Plan finalizado!';
+      document.getElementById('hoy-sub').textContent='Completaste las 15 semanas. Revisá el historial de check-ins.';
+      document.getElementById('hoy-content').innerHTML=`<div class="card"><p style="text-align:center;font-size:2rem;padding:2rem;">🏅</p><p style="text-align:center;color:var(--text-muted);">Objetivo completado.</p></div>`;
+      return;
+    }
+  }
+
+  const {week,day} = found;
+  const dayNames={0:'Domingo',1:'Lunes',2:'Martes',3:'Miércoles',4:'Jueves',5:'Viernes',6:'Sábado'};
+  const d = new Date(day.date+'T12:00:00');
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  document.getElementById('hoy-title').textContent=`${day.label} — ${d.getDate()} de ${months[d.getMonth()]}`;
+  document.getElementById('hoy-sub').textContent=`${week.label} · ${week.phase}${day.badge?' · '+day.badge:''}`;
+
+  if(!day.sessions){
+    document.getElementById('hoy-content').innerHTML=`
+      <div class="today-hero" style="background:var(--surface2);border:1px solid var(--border);">
+        <div class="rest-day">
+          <div class="rest-icon">💤</div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--text);">Descanso total</div>
+          <p style="color:var(--text-muted);margin-top:.5rem;">El descanso es parte del entrenamiento. Comé bien, dormí bien.</p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  let html = `<div class="today-hero"><div class="date-label">${week.phase}</div>
+    <h2>${day.badge || day.label}</h2>
+    <div class="phase-tag">${week.label}</div>
+    <div class="today-sessions">`;
+  day.sessions.forEach((s,i)=>{
+    const done=isDone(day.date,i);
+    html+=`<div class="today-session ${done?'completed':''}" onclick="expandDetail(${i})">
+      <div class="session-icon">${s.icon}</div>
+      <div class="session-info">
+        <div class="session-name">${s.title}</div>
+        <div class="session-desc">${done?'Completado':'Tocá para ver detalles'}</div>
+      </div>
+      <div class="session-check">${done?'<svg width="10" height="10" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':''}</div>
+    </div>`;
+  });
+  html+='</div></div><div style="margin-top:1rem;">';
+  day.sessions.forEach((s,i)=>{
+    html+=renderSessionBlock(s,day.date,i);
+  });
+  html+='</div>';
+  document.getElementById('hoy-content').innerHTML=html;
+}
+
+function expandDetail(idx){
+  const bodyId=document.querySelectorAll('.session-block-body')[idx]?.id;
+  const chevId=document.querySelectorAll('.session-block-chevron')[idx]?.id;
+  if(bodyId&&chevId) toggleBlock(bodyId,chevId);
+}
+
+// ─────────────────────────────────────────────────────────────────
+// WEEK TAB
+// ─────────────────────────────────────────────────────────────────
+
+let selectedDay = null;
+
+function renderWeekGrid(week){
+  const t = today();
+  const grid = document.getElementById('week-grid-cells');
+  if(!grid) return;
+  const months=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  grid.innerHTML = week.days.map(d=>{
+    const dt = new Date(d.date+'T12:00:00');
+    const isToday = d.date===t;
+    const isDoneDay = dayCompleted(d);
+    const isRest = !d.sessions;
+    const isSelected = selectedDay && selectedDay.date===d.date;
+    const isRace = d.badge==='CARRERA 21K';
+
+    let cls='day-cell';
+    if(isRace) cls+=' race-cell';
+    else if(isDoneDay) cls+=' done-cell';
+    else if(isToday) cls+=' today-cell';
+    if(isSelected) cls+=' selected';
+    if(isRest) cls+=' rest-cell';
+
+    let tags='';
+    if(d.sessions){
+      const types=[...new Set(d.sessions.map(s=>s.type))];
+      types.forEach(tp=>{
+        const label={run:'Run',strength:'Fuerza',mobility:'Movilidad'}[tp]||tp;
+        const cls2={run:'tag-run',strength:'tag-strength',mobility:'tag-mobility'}[tp]||'';
+        tags+=`<span class="day-tag ${cls2}">${label}</span>`;
+      });
+      if(d.badge&&d.badge!=='CARRERA 21K'){
+        tags+=`<span class="day-tag tag-quality">${d.badge.length>8?d.badge.slice(0,7)+'…':d.badge}</span>`;
+      }
+      if(d.badge==='CARRERA 21K') tags+=`<span class="day-tag tag-race">21K</span>`;
+    } else {
+      tags=`<span class="day-tag tag-rest">Descanso</span>`;
+    }
+
+    return `<div class="${cls}" onclick="selectDay('${d.date}')">
+      <div class="day-name">${d.label.slice(0,3)}</div>
+      <div class="day-num">${dt.getDate()}</div>
+      <div class="day-tags">${tags}</div>
+    </div>`;
+  }).join('');
+}
+
+function selectDay(date){
+  const cw = findCurrentWeek();
+  const d = cw.days.find(x=>x.date===date);
+  if(d){ selectedDay=d; renderWeekGrid(cw); renderDayDetail(d); }
+}
+
+function renderDayDetail(day){
+  const panel = document.getElementById('day-detail');
+  if(!panel) return;
+  if(!day){ panel.innerHTML=''; return; }
+  if(!day.sessions){
+    panel.innerHTML=`<div style="border-top:1px solid var(--border);margin-top:.75rem;padding-top:1rem;">
+      <div class="rest-day">
+        <div class="rest-icon">💤</div>
+        <p>Descanso total. Comé bien, hidratate, dormí bien.</p>
+      </div>
+    </div>`;
+    return;
+  }
+  const d=new Date(day.date+'T12:00:00');
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  let html=`<div style="border-top:1px solid var(--border);margin-top:.75rem;padding-top:1rem;">
+    <div class="detail-header">
+      <div class="detail-date">${day.label} ${d.getDate()} de ${months[d.getMonth()]}</div>
+      ${day.badge?`<span class="day-tag tag-quality">${day.badge}</span>`:''}
+    </div>`;
+  day.sessions.forEach((s,i)=>{ html+=renderSessionBlock(s,day.date,i); });
+  html+='</div>';
+  panel.innerHTML=html;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// PLAN TAB
+// ─────────────────────────────────────────────────────────────────
+
+function renderPlan(){
+  const c=document.getElementById('plan-content');
+  if(!c) return;
+  let html='';
+  let lastPhase='';
+  WEEKS.forEach(w=>{
+    if(w.phase!==lastPhase){
+      html+=`<div style="font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+          color:var(--text-muted);padding:.5rem 0 .4rem;margin-top:${lastPhase?'1.5rem':'0'}">${w.phase}</div>`;
+      lastPhase=w.phase;
+    }
+    const doneCount=w.days.filter(d=>dayCompleted(d)).length;
+    const totalDays=w.days.filter(d=>d.sessions).length;
+    html+=`<div class="card" style="margin-bottom:.5rem;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:.6rem;">
+        <div>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:1.1rem;">${w.label}</span>
+          <span style="color:var(--text-muted);font-size:.8rem;margin-left:.6rem;">${w.dateRange}</span>
+        </div>
+        <span style="font-size:.75rem;color:var(--text-muted);">${doneCount}/${totalDays} días</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;">`;
+    w.days.forEach(d=>{
+      const dt=new Date(d.date+'T12:00:00');
+      const done=dayCompleted(d);
+      const isRest=!d.sessions;
+      const isToday=d.date===today();
+      let bg=done?'var(--green-faint)':isRest?'var(--surface2)':isToday?'var(--blue-faint)':'var(--surface2)';
+      let border=done?'#86efac':isToday?'var(--blue)':'var(--border)';
+      if(d.badge==='CARRERA 21K'){bg='#7c3aed';border='#7c3aed';}
+      html+=`<div style="background:${bg};border:1px solid ${border};border-radius:6px;padding:.3rem .2rem;text-align:center;font-size:.7rem;">
+        <div style="font-weight:700;color:${d.badge==='CARRERA 21K'?'#fff':'var(--text-muted)'};">${d.label.slice(0,2)}</div>
+        <div style="font-family:var(--font-display);font-weight:800;font-size:.9rem;color:${d.badge==='CARRERA 21K'?'#fff':'var(--text)'};">${dt.getDate()}</div>
+        ${done?'<div style="color:#16a34a;font-size:.65rem;">✓</div>':isRest?'<div style="color:var(--text-muted);font-size:.65rem;">—</div>':'<div style="font-size:.65rem;color:var(--text-muted);">·</div>'}
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  c.innerHTML=html;
+}
+
+// ─────────────────────────────────────────────────────────────────
+// REFERENCE TAB
+// ─────────────────────────────────────────────────────────────────
+
+function renderReference(){
+  function renderExList(id, arr){
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.innerHTML=arr.map((e,i)=>`<li class="exercise-item">
+      <span class="ex-num">${i+1}</span>
+      <span class="ex-text">${e.name}</span>
+      <span class="ex-sets">${e.sets}</span>
+    </li>`).join('');
+  }
+  renderExList('ref-fuerzaA',FUERZA_A);
+  renderExList('ref-fuerzaB',FUERZA_B);
+  renderExList('ref-movilidad',MOVILIDAD.map(e=>({name:e.name,sets:e.sets})));
+}
+
+function switchSubTab(id, el){
+  document.querySelectorAll('#tab-referencia .tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('#tab-referencia .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sub-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+// ─────────────────────────────────────────────────────────────────
+// CHECK-IN TAB
+// ─────────────────────────────────────────────────────────────────
+
+function populateWeekSelect(){
+  const sel=document.getElementById('ci-week');
+  if(!sel) return;
+  sel.innerHTML=WEEKS.map(w=>`<option value="${w.num}">Semana ${w.num} — ${w.dateRange}</option>`).join('');
+}
+
+function saveCheckin(){
+  const entry={
+    week: document.getElementById('ci-week').value,
+    peso: document.getElementById('ci-peso').value,
+    tobillo: document.getElementById('ci-tobillo').value,
+    lumbar: document.getElementById('ci-lumbar').value,
+    sueno: document.getElementById('ci-sueno').value,
+    rpe: document.getElementById('ci-rpe').value,
+    ritmo: document.getElementById('ci-ritmo').value,
+    fc: document.getElementById('ci-fc').value,
+    notas: document.getElementById('ci-notas').value,
+    date: new Date().toISOString().slice(0,10),
+  };
+  const all=JSON.parse(localStorage.getItem('marathon_checkins')||'[]');
+  all.unshift(entry);
+  localStorage.setItem('marathon_checkins',JSON.stringify(all));
+  renderCheckinHistory();
+  clearCheckin();
+}
+
+function clearCheckin(){
+  ['ci-peso','ci-tobillo','ci-lumbar','ci-sueno','ci-rpe','ci-ritmo','ci-fc','ci-notas'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+}
+
+function renderCheckinHistory(){
+  const list=document.getElementById('history-list');
+  if(!list) return;
+  const all=JSON.parse(localStorage.getItem('marathon_checkins')||'[]');
+  if(!all.length){
+    list.innerHTML='<p style="font-size:.85rem;color:var(--text-muted);">Aún no hay entradas registradas.</p>';
+    return;
+  }
+  list.innerHTML=all.map(e=>{
+    const chips=[];
+    if(e.peso) chips.push(`<span class="metric-chip">${e.peso} kg</span>`);
+    if(e.tobillo){
+      const v=parseFloat(e.tobillo);
+      chips.push(`<span class="metric-chip ${v>=4?'warn':v<=2?'good':''}"">Tobillo ${e.tobillo}/10</span>`);
+    }
+    if(e.lumbar){
+      const v=parseFloat(e.lumbar);
+      chips.push(`<span class="metric-chip ${v>=4?'warn':v<=2?'good':''}"">Lumbar ${e.lumbar}/10</span>`);
+    }
+    if(e.sueno) chips.push(`<span class="metric-chip">Sueño ${e.sueno}h</span>`);
+    if(e.rpe) chips.push(`<span class="metric-chip">RPE fondo ${e.rpe}</span>`);
+    if(e.ritmo) chips.push(`<span class="metric-chip">${e.ritmo}/km</span>`);
+    if(e.fc) chips.push(`<span class="metric-chip">${e.fc} lpm</span>`);
+    return `<div class="history-entry">
+      <div class="history-entry-date">Semana ${e.week} — registrado el ${e.date}</div>
+      <div class="history-metrics">${chips.join('')}</div>
+      ${e.notas?`<div style="margin-top:.4rem;font-size:.8rem;color:var(--text-dim);">${e.notas}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+// ─────────────────────────────────────────────────────────────────
+// WEEK NAV (SIDEBAR)
+// ─────────────────────────────────────────────────────────────────
+
+function renderWeekNav(){
+  const cw=findCurrentWeek();
+  const container=document.getElementById('week-nav');
+  if(!container) return;
+  container.innerHTML=WEEKS.map(w=>{
+    const done=w.days.filter(d=>dayCompleted(d)).length;
+    const total=w.days.filter(d=>d.sessions).length;
+    const allDone=done===total&&total>0;
+    const isCurrent=w.num===cw.num;
+    return `<a onclick="goToWeek(${w.num})" class="${isCurrent?'active':''}">
+      <span>${isCurrent?'→':''} S${w.num}</span>
+      <span style="flex:1;font-size:.75rem;color:var(--text-muted);">${w.dateRange}</span>
+      <span class="nav-badge ${allDone?'done':''}">${allDone?'✓':done+'/'+total}</span>
+    </a>`;
+  }).join('');
+}
+
+function goToWeek(num){
+  const w=WEEKS.find(x=>x.num===num);
+  if(!w) return;
+  showTab('semana');
+  document.getElementById('semana-title').textContent=w.label;
+  document.getElementById('semana-sub').textContent=w.phase+' · '+w.dateRange;
+  selectedDay=null;
+  renderWeekGrid(w);
+  renderDayDetail(null);
+}
+
+// ─────────────────────────────────────────────────────────────────
+// TAB NAVIGATION
+// ─────────────────────────────────────────────────────────────────
+
+function showTab(tab){
+  ['hoy','semana','plan','referencia','checkin'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    const navEl=document.getElementById('nav-'+t);
+    if(navEl) navEl.classList.toggle('active',t===tab);
+  });
+  if(tab==='plan') renderPlan();
+  if(tab==='checkin'){ renderCheckinHistory(); populateWeekSelect(); }
+  if(tab==='semana'){
+    const cw=findCurrentWeek();
+    document.getElementById('semana-title').textContent=cw.label;
+    document.getElementById('semana-sub').textContent=cw.phase+' · '+cw.dateRange;
+    renderWeekGrid(cw);
+    if(!selectedDay){
+      const tod=findTodayDay();
+      if(tod){ selectedDay=tod.day; renderDayDetail(tod.day); }
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────────────────────────────
+
+function init(){
+  renderHoy();
+  renderReference();
+  renderWeekNav();
+  updateProgress();
+
+  // Pre-select today in week tab
+  const tod=findTodayDay();
+  if(tod) selectedDay=tod.day;
+}
+
+init();
+</script>
+</body>
+</html>
